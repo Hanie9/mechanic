@@ -25,6 +25,7 @@ export const viewport: Viewport = {
   themeColor: "#0e1014",
   width: "device-width",
   initialScale: 1,
+  interactiveWidget: "resizes-content",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -25,7 +25,7 @@ export function RemindersDesk() {
         <div>
           <p className="kicker">یادآور</p>
           <h1 style={{ fontSize: "clamp(1.6rem, 4vw, 2.2rem)", marginTop: "0.3rem" }}>این قفسه قفل است</h1>
-          <p className="quiet">در طرح آزاد خبر سرویس نمی‌آید. طرح ماهانه {faNum(PRICE)} تومان است.</p>
+          <p className="quiet">در نسخه رایگان یادآور سرویس نیست. اشتراک ماهانه {faNum(PRICE)} تومان است.</p>
         </div>
         <div className="lock panel">
           <ul className="list">
@@ -34,7 +34,7 @@ export function RemindersDesk() {
             <li>خبر روی همین دستگاه، اگر اجازه بدهی</li>
           </ul>
           <Link className="btn btn-brass" href="/garage/plan" style={{ marginTop: "1rem" }}>
-            باز کردن قفسه
+            دیدن اشتراک ماهانه
           </Link>
         </div>
       </>

@@ -103,6 +103,35 @@ export function CloseIcon({ size = 18 }: IconProps) {
   );
 }
 
+export function HomeIcon({ size = 18 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4.5 11.2 12 5l7.5 6.2v8.3H4.5v-8.3Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M9.5 19.5v-4.6h5v4.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function ChatIcon({ size = 18 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5 6.5h14v9H9.5L5 19v-3.5h0V6.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M8.5 10.3h7M8.5 13h4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function CarIcon({ size = 18 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M6.2 15.8h11.6l-1-4.1a2 2 0 0 0-2-1.5H9.2a2 2 0 0 0-2 1.5l-1 4.1Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M5.5 15.8v2.2M18.5 15.8v2.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="8.3" cy="16" r="1.2" fill="currentColor" />
+      <circle cx="15.7" cy="16" r="1.2" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function MoonIcon({ size = 18, className }: IconProps) {
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">

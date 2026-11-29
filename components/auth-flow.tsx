@@ -61,23 +61,23 @@ export function AuthFlow() {
 
   if (user) {
     const car = activeCars(user)[0];
-    const plan = user.plan === "paid" ? "طرح ماهانه" : "طرح آزاد";
+    const plan = user.plan === "paid" ? "ماهانه" : "رایگان";
     return (
       <Intake>
         <div className="intake-copy">
           <p className="kicker">سلام {user.firstName}</p>
-          <h1>پرونده روی جک است</h1>
+          <h1>{car ? "ماشینت آماده‌ست" : "خوش آمدی"}</h1>
           <p className="quiet">
             {car
-              ? `${car.model} روی ${plan} نشسته. سؤال را از یار بپرس، یا برگه کار را برای کارگاه بنویس.`
-              : "اول خودرو را بنشان تا یار و میز انسان برایت روشن شوند."}
+              ? `${car.model} ثبت شده. برو سؤال بپرس — جواب ساده و سریع می‌گیری.`
+              : "اول مدل ماشینت را بنویس، بعد می‌تونی سؤال بپرسی."}
           </p>
           <div className="intake-actions">
-            <Link className="btn btn-brass" href="/garage">
-              ورود به گاراژه
+            <Link className="btn btn-brass" href={car ? "/garage/ai" : "/garage/cars"}>
+              {car ? "سؤال بپرس" : "افزودن ماشین"}
             </Link>
             <button className="text-action" type="button" onClick={logout}>
-              خروج از این پرونده
+              خروج
             </button>
           </div>
         </div>
@@ -154,7 +154,7 @@ export function AuthFlow() {
       <div className="intake-copy">
         <p className="kicker">پذیرش {site.name}</p>
         <h1>در را با شماره باز کن</h1>
-        <p className="quiet">سه قدم کوتاه: موبایل، کد، و مدل خودرو. اگر پرونده داشته باشی همان‌جا وارد می‌شوی.</p>
+        <p className="quiet">سه قدم کوتاه: موبایل، کد، و مدل ماشین. اگر قبلاً آمده باشی همان‌جا وارد می‌شوی.</p>
         <ul className="intake-points" aria-hidden="true">
           <li>بدون فرم طولانی</li>
           <li>یک پرسش رایگان هر روز</li>
@@ -184,7 +184,7 @@ export function AuthFlow() {
           <form onSubmit={submitPhone} className="auth-form">
             <div>
               <h2>شماره موبایل</h2>
-              <p className="quiet">فقط ۱۱ رقم با ۰۹. اگر پرونده داشته باشی مستقیم وارد می‌شوی.</p>
+              <p className="quiet">فقط ۱۱ رقم با ۰۹. اگر قبلاً آمده باشی مستقیم وارد می‌شوی.</p>
             </div>
             <label className="field">
               <span>موبایل</span>
@@ -256,7 +256,7 @@ export function AuthFlow() {
           <form onSubmit={submitProfile} className="auth-form">
             <div>
               <h2>نام و مدل ماشین</h2>
-              <p className="quiet">این شماره تازه است. در طرح آزاد فقط همین یک خودرو ثبت می‌شود.</p>
+              <p className="quiet">این شماره تازه است. در نسخه رایگان فقط یک ماشین ثبت می‌شود.</p>
             </div>
             <div className="car-bay auth-car-preview">
               <CarArt model={modelPreview} />

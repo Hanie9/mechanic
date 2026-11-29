@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { CloseIcon, Mark, MenuIcon } from "@/components/icons";
 import { ThemeMenu, ThemeToggle } from "@/components/theme-controls";
 import { site } from "@/lib/site";
@@ -13,6 +13,8 @@ const links = [
   { href: "/about", label: "درباره ما", hint: "داستان گاراژه", no: "۰۳" },
   { href: "/contact", label: "تماس با ما", hint: "کارگاه و پیام", no: "۰۴" },
 ];
+
+const scrollMemory = new Map<string, number>();
 
 export function useScrollLock(locked: boolean) {
   useEffect(() => {
@@ -97,6 +99,9 @@ export function SiteHeader() {
   }, [open]);
 
   const close = () => setOpen(false);
+  const closeOnlyForHomeAnchors = (href: string) => {
+    if (href.startsWith("/#")) close();
+  };
 
   return (
     <>
@@ -154,7 +159,7 @@ export function SiteHeader() {
                   key={link.href}
                   className="menu-tile"
                   href={link.href}
-                  onClick={close}
+                  onClick={() => closeOnlyForHomeAnchors(link.href)}
                   aria-current={pathname === link.href ? "page" : undefined}
                 >
                   <span className="menu-tile-no">{link.no}</span>
@@ -219,6 +224,96 @@ export function SiteFooter() {
 }
 
 export function Marketing({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const shouldRestoreFromHistoryRef = useRef(false);
+
+  useLayoutEffect(() => {
+    const previousMode = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const isReload = navigation?.type === "reload";
+    const shouldPinTopOnEntry = pathname === "/" && !window.location.hash && isReload;
+    if (!shouldPinTopOnEntry) {
+      return () => {
+        window.history.scrollRestoration = previousMode;
+      };
+    }
+
+    const scrollTop = () => window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    scrollTop();
+    const frame = window.requestAnimationFrame(scrollTop);
+    const timer = window.setTimeout(scrollTop, 0);
+    window.addEventListener("load", scrollTop, { once: true });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      window.removeEventListener("load", scrollTop);
+      window.history.scrollRestoration = previousMode;
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      shouldRestoreFromHistoryRef.current = true;
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useEffect(() => {
+    const saveScroll = () => {
+      scrollMemory.set(pathname, window.scrollY);
+    };
+    saveScroll();
+    window.addEventListener("scroll", saveScroll, { passive: true });
+    return () => {
+      saveScroll();
+      window.removeEventListener("scroll", saveScroll);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    const isHistoryNavigation = shouldRestoreFromHistoryRef.current;
+    shouldRestoreFromHistoryRef.current = false;
+
+    if (isHistoryNavigation) {
+      const savedScroll = scrollMemory.get(pathname);
+      if (typeof savedScroll !== "number") return;
+
+      const normalized = savedScroll <= 2 ? 0 : savedScroll;
+      if (Math.abs(window.scrollY - normalized) <= 2) return;
+
+      const frame = window.requestAnimationFrame(() => {
+        window.scrollTo({ top: normalized, behavior: "auto" });
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+
+    if (window.location.hash) return;
+    if (window.scrollY <= 2) return;
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [pathname]);
+
+  useEffect(() => {
+    const scrollToHash = () => {
+      const hash = window.location.hash;
+      if (!hash) return;
+      const id = decodeURIComponent(hash.slice(1));
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    const frame = window.requestAnimationFrame(scrollToHash);
+    window.addEventListener("hashchange", scrollToHash);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", scrollToHash);
+    };
+  }, [pathname]);
+
   return (
     <>
       <a className="skip" href="#content">

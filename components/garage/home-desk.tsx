@@ -3,9 +3,8 @@
 import Link from "next/link";
 import { CarArt } from "@/components/car-art";
 import { Spark, Wrench } from "@/components/icons";
-import { dueLabel, faNum } from "@/lib/format";
+import { faDigits, faNum } from "@/lib/format";
 import { activeCars, useGarage } from "@/lib/store";
-import { PRICE, site } from "@/lib/site";
 
 export function HomeDesk() {
   const { user, aiUsed, aiLimit } = useGarage();
@@ -14,136 +13,108 @@ export function HomeDesk() {
   const cars = activeCars(user);
   const car = cars[0];
   const left = Math.max(0, aiLimit - aiUsed);
-  const turn = aiLimit === 0 ? 0 : left / aiLimit;
-  const fill = `${Math.min(100, turn * 100)}%`;
-  const next =
-    user.plan === "paid" ? [...user.reminders].sort((a, b) => a.date.localeCompare(b.date))[0] : null;
 
   return (
-    <>
-      <header className="desk-intro">
-        <p className="kicker">
-          سلام {user.firstName} · {site.name}
-        </p>
-        <h1>گاراژت باز است</h1>
+    <div className="home-stage">
+      <header className="desk-intro home-intro">
+        <p className="kicker">سلام {user.firstName}</p>
+        <h1>{car ? "ماشینت آماده‌ست" : "اول ماشینت را اضافه کن"}</h1>
         <p className="lede desk-lede">
           {car
-            ? "سؤال فوری را از یار بپرس، یا برگه کار را برای میز انسان بنویس."
-            : "اول خودرو را ثبت کن تا یار و میز انسان برایت روشن شوند."}
+            ? "از پایین برو سراغ سؤال یا پشتیبانی — هرکدام صفحه خودش را دارد."
+            : "مدل ماشین را بنویس، بعد می‌تونی سؤال بپرسی."}
         </p>
       </header>
 
       {car ? (
-        <article className="ticket bay-ticket">
-          <div className="meta">
-            <span>پرونده خودرو</span>
-            <Link href="/garage/cars" className="meta-link">
-              {cars.length > 1 ? `${faNum(cars.length)} خودرو` : "ویرایش"}
+        <>
+          <div className="home-stats" aria-label="نمای کلی">
+            <article className="home-stat">
+              <strong>{faNum(left)}</strong>
+              <small>سؤال باقی‌مانده امروز</small>
+            </article>
+            <article className="home-stat">
+              <strong>{faNum(cars.length)}</strong>
+              <small>ماشین ثبت‌شده</small>
+            </article>
+            <article className="home-stat home-stat-quiet">
+              <strong>{car.year ? faDigits(car.year) : "—"}</strong>
+              <small>سال ماشین فعال</small>
+            </article>
+          </div>
+
+          <article className="home-car">
+            <Link href="/garage/cars" className="home-car-media" aria-label={`ویرایش ${car.model}`}>
+              <CarArt model={car.model} />
+            </Link>
+            <div className="home-car-copy">
+              <div>
+                <h2>{car.model}</h2>
+                <p className="quiet">
+                  {car.year ? `سال ${faDigits(car.year)}` : "سال ثبت نشده"}
+                  {" · "}
+                  {faNum(left)} سؤال امروز مانده
+                </p>
+              </div>
+              <Link href="/garage/cars" className="meta-link">
+                {cars.length > 1 ? `${faNum(cars.length)} ماشین` : "ویرایش"}
+              </Link>
+            </div>
+          </article>
+
+          <article className="home-spotlight" aria-label="پیشنهاد سریع">
+            <p className="kicker">پیشنهاد امروز</p>
+            <div>
+              <strong>اول یک سؤال کوتاه بپرس، بعد اگر لازم بود پشتیبانی را باز کن.</strong>
+              <small>این مسیر معمولاً سریع‌تر جواب می‌دهد و تاریخچه‌ات هم مرتب می‌ماند.</small>
+            </div>
+            <div className="home-spotlight-actions">
+              <Link className="btn btn-brass" href="/garage/ai">
+                شروع سؤال
+              </Link>
+              <Link className="btn btn-ghost" href="/garage/human">
+                رفتن به پشتیبانی
+              </Link>
+            </div>
+          </article>
+
+          <div className="home-shortcuts" aria-label="میانبرها">
+            <Link className="home-shortcut" href="/garage/ai">
+              <span className="home-shortcut-ico" aria-hidden="true">
+                <Spark size={18} />
+              </span>
+              <span>
+                <strong>سؤال سریع</strong>
+                <small>جواب فوری برای نشانه‌های ماشین</small>
+              </span>
+            </Link>
+            <Link className="home-shortcut" href="/garage/human">
+              <span className="home-shortcut-ico" aria-hidden="true">
+                <Wrench size={18} />
+              </span>
+              <span>
+                <strong>پشتیبانی انسان</strong>
+                <small>اگر مشکل جدی بود، با کارگاه ادامه بده</small>
+              </span>
+            </Link>
+            <Link className="home-shortcut home-shortcut-muted" href="/garage/plan">
+              <span>
+                <strong>ارتقا اشتراک</strong>
+                <small>سؤال روزانه بیشتر و یادآورها</small>
+              </span>
+              <b aria-hidden="true">←</b>
             </Link>
           </div>
-
-          <Link href="/garage/cars" className="car-bay car-bay-link" aria-label={`مدیریت ${car.model}`}>
-            <CarArt model={car.model} />
-          </Link>
-
-          <div className="ticket-row">
-            <div className="ticket-copy">
-              <h2>{car.model}</h2>
-              <p className="quiet">{car.year ? `سال ${faNum(Number(car.year))}` : "سال هنوز ثبت نشده"}</p>
-              <span className="pill">{user.plan === "paid" ? "طرح ماهانه" : "طرح آزاد"}</span>
-            </div>
-            <div className="dial-wrap" role="img" aria-label={`${faNum(left)} پرسش مانده از ${faNum(aiLimit)}`}>
-              <div className="dial" style={{ ["--turn" as string]: String(turn) }} />
-              <div className="dial-readout">
-                <b>{faNum(left)}</b>
-                <small>مانده</small>
-              </div>
-            </div>
-          </div>
-
-          <div className="quota-bar" aria-hidden="true">
-            <i style={{ width: fill }} />
-          </div>
-        </article>
+        </>
       ) : (
         <article className="panel empty-bay">
-          <p className="kicker" style={{ margin: 0 }}>
-            بدون خودرو
-          </p>
-          <h2>اول ماشین را بنشان</h2>
-          <p>با ثبت مدل، عکس همان خودرو اینجا می‌نشیند و سقف پرسش روشن می‌شود.</p>
+          <h2>هنوز ماشینی نداری</h2>
+          <p>با ثبت مدل، می‌تونی سؤال بپرسی و جواب بگیری.</p>
           <Link className="btn btn-brass" href="/garage/cars">
-            افزودن خودرو
+            افزودن ماشین
           </Link>
         </article>
       )}
-
-      <div className="door-grid">
-        <Link className="door" href="/garage/ai">
-          <div className="door-head">
-            <span className="door-ico" aria-hidden="true">
-              <Spark />
-            </span>
-            <small>یار · هوشمند</small>
-          </div>
-          <div>
-            <h2>یک سؤال از ماشین</h2>
-            <p>تشخیص اولیه، حدود ده ثانیه.</p>
-          </div>
-          <span className="door-go">حرف زدن با یار</span>
-        </Link>
-        <Link className="door" href="/garage/human">
-          <div className="door-head">
-            <span className="door-ico" aria-hidden="true">
-              <Wrench />
-            </span>
-            <small>میز انسان</small>
-          </div>
-          <div>
-            <h2>برگه کار برای کارگاه</h2>
-            <p>شرح را بنویس تا پشتیبانی انسان جواب بدهد.</p>
-          </div>
-          <span className="door-go">نوشتن برگه</span>
-        </Link>
-      </div>
-
-      {user.plan === "paid" ? (
-        <article className="panel remind-panel">
-          <div className="meta">
-            <span>یادآور نزدیک</span>
-            <Link href="/garage/reminders" className="meta-link">
-              همه
-            </Link>
-          </div>
-          {next ? (
-            <>
-              <h2>{next.title}</h2>
-              <p className="quiet">{dueLabel(next.date)}</p>
-            </>
-          ) : (
-            <>
-              <h2>هنوز یادآوری چیده نشده</h2>
-              <p>روغن، بیمه و معاینه را خود گاراژه خبر می‌دهد.</p>
-              <Link className="btn btn-brass" href="/garage/reminders">
-                افزودن یادآور
-              </Link>
-            </>
-          )}
-        </article>
-      ) : (
-        <article className="panel band remind-panel">
-          <p className="kicker" style={{ margin: 0 }}>
-            طرح ماهانه
-          </p>
-          <h2>یادآور و ده پرسش روزانه</h2>
-          <p>
-            روغن، بیمه و معاینه را خود گاراژه خبر می‌دهد. هزینه {faNum(PRICE)} تومان در ماه است.
-          </p>
-          <Link className="btn btn-brass" href="/garage/plan">
-            دیدن طرح
-          </Link>
-        </article>
-      )}
-    </>
+    </div>
   );
 }

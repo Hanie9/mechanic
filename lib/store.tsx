@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
+import { createContext, useContext, useLayoutEffect, useMemo, useSyncExternalStore } from "react";
 import { craftAnswer, craftHumanReply } from "@/lib/replies";
 import { FREE_LIMIT, HUMAN_MS, MAX_CARS, PAID_LIMIT, THINK_MS } from "@/lib/site";
 import type { Car, DB, OtpTicket, Reminder, User } from "@/lib/types";
@@ -186,7 +186,7 @@ function armTimers() {
     tickTimer = window.setInterval(() => {
       snapshot = { ...snapshot, now: Date.now() };
       emit();
-    }, 200);
+    }, 500);
   }
   if (!thinking && tickTimer !== null) {
     window.clearInterval(tickTimer);
@@ -209,12 +209,15 @@ function subscribe(listener: () => void) {
 }
 
 function getClientSnapshot() {
-  if (!hydrated && typeof window !== "undefined") {
-    hydrated = true;
-    snapshot = { db: loadDb(), otp: loadOtp(), ready: true, now: Date.now() };
-    queueMicrotask(armTimers);
-  }
   return snapshot;
+}
+
+function hydrateGarageStore() {
+  if (hydrated || typeof window === "undefined") return;
+  hydrated = true;
+  snapshot = { db: loadDb(), otp: loadOtp(), ready: true, now: Date.now() };
+  armTimers();
+  emit();
 }
 
 function getServerSnapshot() {
@@ -465,6 +468,9 @@ function buildApi(snap: Snapshot): GarageContextValue {
 }
 
 export function GarageProvider({ children }: { children: React.ReactNode }) {
+  useLayoutEffect(() => {
+    hydrateGarageStore();
+  }, []);
   const snap = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
   const api = useMemo(() => buildApi(snap), [snap]);
   return <GarageContext.Provider value={api}>{children}</GarageContext.Provider>;

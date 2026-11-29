@@ -53,15 +53,22 @@ function Stream({ text }: { text: string }) {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
+    setCount(0);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       const timer = window.setTimeout(() => setCount(text.length), 0);
       return () => window.clearTimeout(timer);
     }
-    if (count >= text.length) return;
-    const timer = window.setTimeout(() => setCount((value) => Math.min(text.length, value + 2)), 14);
-    return () => window.clearTimeout(timer);
-  }, [count, text]);
+    let frame = 0;
+    let shown = 0;
+    const step = () => {
+      shown = Math.min(text.length, shown + 4);
+      setCount(shown);
+      if (shown < text.length) frame = window.setTimeout(step, 28);
+    };
+    frame = window.setTimeout(step, 28);
+    return () => window.clearTimeout(frame);
+  }, [text]);
 
   return (
     <>
@@ -102,16 +109,25 @@ export function AiDesk() {
   const empty = Boolean(user && messages.length === 0 && !thinking);
   const canSend = !thinking && text.trim().length >= 2 && left > 0;
 
-  if (ready && tracked === null) {
-    setTracked(last?.id ?? "");
-  } else if (ready && last?.role === "assistant" && last.id !== tracked) {
-    setTracked(last.id);
-    setLiveId(last.id);
-  }
+  useEffect(() => {
+    if (!ready) return;
+    if (tracked === null) {
+      setTracked(last?.id ?? "");
+      return;
+    }
+    if (last?.role === "assistant" && last.id !== tracked) {
+      setTracked(last.id);
+      setLiveId(last.id);
+    }
+  }, [ready, last, tracked]);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ block: "end", behavior: "smooth" });
-  }, [user?.messages.length, thinking]);
+    if (empty) return;
+    const scroller = stageRef.current;
+    const end = endRef.current;
+    if (!scroller || !end) return;
+    scroller.scrollTo({ top: scroller.scrollHeight, behavior: "smooth" });
+  }, [user?.messages.length, thinking, empty, left]);
 
   useEffect(() => {
     const pending = user?.pendingAi;
@@ -138,7 +154,7 @@ export function AiDesk() {
     event?.preventDefault();
     const result = ask(nextText, selected);
     if (!result.ok) {
-      setNotice(result.reason === "quota" ? "سهم امروز تمام شده." : "هنوز جواب قبلی در راه است.");
+      setNotice(result.reason === "quota" ? "سؤال امروز تمام شده." : "هنوز جواب قبلی در راه است.");
       return;
     }
     setText("");
@@ -154,55 +170,57 @@ export function AiDesk() {
     send(undefined, prompt);
   }
 
+  const quotaDone = left === 0 && !thinking;
+
   return (
     <div className="chat-dock" dir="rtl">
-      <header className="chat-top">
-        <div className="chat-top-main">
-          <span className="chat-face" aria-hidden="true">
-            <Spark size={22} />
-            <i className="chat-live" />
-          </span>
-          <div className="chat-top-copy">
-            <div className="chat-top-title">
-              <h1>{site.assistant}</h1>
-              <span className="chat-status">آنلاین</span>
-            </div>
-            <p>
-              همراه هوشمند {site.name}
-              {carLabel ? (
-                <>
-                  {" "}
-                  · <b>{carLabel}</b>
-                </>
-              ) : null}
-            </p>
-          </div>
-        </div>
-        <div className="chat-meter" aria-label={`سهم امروز: ${faNum(left)} مانده از ${faNum(aiLimit)}`}>
-          <div className="chat-meter-row">
-            <span>سهم امروز</span>
-            <bdi>
-              {faNum(left)} از {faNum(aiLimit)}
-            </bdi>
-          </div>
-          <div className="chat-meter-track" aria-hidden="true">
-            <i style={{ width: `${aiLimit === 0 ? 0 : Math.min(100, (left / aiLimit) * 100)}%` }} />
-          </div>
-        </div>
-      </header>
-
-      {cars.length > 1 ? (
-        <div className="chat-car-pick">
-          <Pick
-            label="خودرو این گفتگو"
-            value={selected}
-            options={cars.map((car) => ({ value: car.id, label: car.model }))}
-            onChange={setCarId}
-          />
-        </div>
-      ) : null}
-
       <div className="chat-scroll" ref={stageRef} aria-live="polite">
+        <header className="chat-top">
+          <div className="chat-top-main">
+            <span className="chat-face" aria-hidden="true">
+              <Spark size={22} />
+              <i className="chat-live" />
+            </span>
+            <div className="chat-top-copy">
+              <div className="chat-top-title">
+                <h1>{site.assistant}</h1>
+                <span className="chat-status">آنلاین</span>
+              </div>
+              <p>
+                همراه هوشمند {site.name}
+                {carLabel ? (
+                  <>
+                    {" "}
+                    · <b>{carLabel}</b>
+                  </>
+                ) : null}
+              </p>
+            </div>
+          </div>
+          <div className="chat-meter" aria-label={`سؤال امروز: ${faNum(left)} مانده از ${faNum(aiLimit)}`}>
+            <div className="chat-meter-row">
+              <span>سؤال امروز</span>
+              <bdi>
+                {faNum(left)} از {faNum(aiLimit)}
+              </bdi>
+            </div>
+            <div className="chat-meter-track" aria-hidden="true">
+              <i style={{ width: `${aiLimit === 0 ? 0 : Math.min(100, (left / aiLimit) * 100)}%` }} />
+            </div>
+          </div>
+        </header>
+
+        {cars.length > 1 ? (
+          <div className="chat-car-pick">
+            <Pick
+              label="خودرو این گفتگو"
+              value={selected}
+              options={cars.map((car) => ({ value: car.id, label: car.model }))}
+              onChange={setCarId}
+            />
+          </div>
+        ) : null}
+
         {empty ? (
           <div className="chat-welcome">
             <div className="chat-welcome-orb" aria-hidden="true">
@@ -213,7 +231,7 @@ export function AiDesk() {
             </div>
             <h2>سلام؛ من {site.assistant} هستم</h2>
             <p>
-              نشانه ماشینت را بگو — چراغ، صدا، لرزش یا بو. حدس اولیه می‌دهم؛ اگر جدی بود، میز انسان را پیشنهاد می‌کنم.
+              چراغ، صدا، لرزش یا بو را بگو. جواب ساده می‌دهم. اگر جدی بود، می‌گویم با پشتیبان حرف بزنی.
             </p>
             <div className="chat-prompt-rail">
               {prompts.map((item) => (
@@ -310,30 +328,33 @@ export function AiDesk() {
               </div>
             </article>
           ) : null}
-          <div ref={endRef} />
         </div>
+
+        {quotaDone ? (
+          <div className="chat-limit">
+            <h2>سؤال امروز تمام شد</h2>
+            <p>
+              {user.plan === "paid"
+                ? "فردا دوباره ده سؤال داری. تا آن موقع می‌تونی به پشتیبان پیام بدهی."
+                : "فردا یک سؤال تازه داری، یا اشتراک ماهانه بگیر تا هر روز ده سؤال داشته باشی."}
+            </p>
+            <div className="chat-limit-actions">
+              {user.plan === "free" ? (
+                <Link className="btn btn-brass" href="/garage/plan">
+                  دیدن اشتراک ماهانه
+                </Link>
+              ) : null}
+              <Link className="btn btn-ghost" href="/garage/human">
+                پیام به پشتیبان
+              </Link>
+            </div>
+          </div>
+        ) : null}
+
+        <div ref={endRef} />
       </div>
 
-      {left === 0 && !thinking ? (
-        <div className="chat-limit">
-          <h2>سهم امروز تمام شد</h2>
-          <p>
-            {user.plan === "paid"
-              ? "فردا دوباره ده پرسش باز می‌شود. تا آن موقع می‌توانی برگه کار برای میز انسان بنویسی."
-              : "فردا یک پرسش تازه داری، یا طرح ماهانه را باز کن تا ده پرسش روزانه روشن شود."}
-          </p>
-          <div className="chat-limit-actions">
-            {user.plan === "free" ? (
-              <Link className="btn btn-brass" href="/garage/plan">
-                دیدن طرح ماهانه
-              </Link>
-            ) : null}
-            <Link className="btn btn-ghost" href="/garage/human">
-              میز انسان
-            </Link>
-          </div>
-        </div>
-      ) : (
+      {!quotaDone ? (
         <form className="chat-composer" onSubmit={send}>
           {!empty && left > 0 ? (
             <div className="chat-quick" aria-label="پیشنهاد سریع">
@@ -354,6 +375,16 @@ export function AiDesk() {
               disabled={thinking}
               aria-label="پیام برای یار"
               onChange={(event) => setText(event.target.value)}
+              onFocus={() => document.documentElement.classList.add("kb-open")}
+              onBlur={() => {
+                window.setTimeout(() => {
+                  const active = document.activeElement;
+                  const stillField =
+                    active instanceof HTMLElement &&
+                    (active.tagName === "TEXTAREA" || active.tagName === "INPUT" || active.isContentEditable);
+                  if (!stillField) document.documentElement.classList.remove("kb-open");
+                }, 160);
+              }}
               onKeyDown={(event) => {
                 if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
                   event.preventDefault();
@@ -366,7 +397,7 @@ export function AiDesk() {
             </button>
           </div>
         </form>
-      )}
+      ) : null}
 
       {notice ? (
         <p className="alert chat-notice" role="alert">

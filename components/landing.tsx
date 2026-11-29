@@ -9,9 +9,9 @@ import { PRICE, site } from "@/lib/site";
 import { useGarage } from "@/lib/store";
 
 const trust = [
-  { n: "۰۱", t: "یک پرسش رایگان هر روز" },
-  { n: "۰۲", t: "پاسخ در حدود ده ثانیه" },
-  { n: "۰۳", t: "اگر جدی بود، میز انسان" },
+  { n: "۱", t: "یک پرسش رایگان هر روز" },
+  { n: "۲", t: "پاسخ در حدود ده ثانیه" },
+  { n: "۳", t: "اگر جدی بود، میز انسان" },
 ];
 
 const flow = [
@@ -138,7 +138,7 @@ export function Landing() {
         </div>
       </section>
 
-      <section className="section" id="symptoms" style={{ paddingTop: 0 }}>
+      <section className="section flat-bg-section" id="symptoms" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <Reveal>
             <div className="section-head">
@@ -161,7 +161,7 @@ export function Landing() {
         </div>
       </section>
 
-      <section className="section" id="paths" style={{ paddingTop: 0 }}>
+      <section className="section flat-bg-section" id="paths" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <Reveal>
             <div className="section-head">
