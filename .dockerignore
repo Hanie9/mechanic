@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.gitignore
+*.md
+AGENTS.md
+.cursor
+agent-transcripts
+**/*.mp4
+*.tsbuildinfo
+eslint.config.mjs

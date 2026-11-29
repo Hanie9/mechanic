@@ -1,0 +1,131 @@
+type IconProps = { size?: number; className?: string };
+
+export function Mark({ size = 36 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M10 30.5V18.8L24 10l14 8.8v11.7L24 39.3 10 30.5Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M24 18.2v14.6M17.2 22.1 24 26l6.8-3.9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function Gear({ size = 28 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path
+        d="M24 8.5 26.2 12l4.1-.6 1.2 3.9 3.6 2.1-.8 4.1 2.7 3.1-2.7 3.1.8 4.1-3.6 2.1-1.2 3.9-4.1-.6L24 39.5 21.8 36l-4.1.6-1.2-3.9-3.6-2.1.8-4.1L11 23.4l2.7-3.1-.8-4.1 3.6-2.1 1.2-3.9 4.1.6L24 8.5Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <circle cx="24" cy="24" r="5" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+export function Wrench({ size = 22 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M14.5 6.2a3.2 3.2 0 0 0-4.3 4.1L4.4 16.1a1.8 1.8 0 1 0 2.5 2.5l5.8-5.8a3.2 3.2 0 0 0 4.1-4.3l-2.1 2.1-2.2-2.2 2-2.2Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function Spark({ size = 22 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 3v4M12 17v4M4.8 6.2l2.8 2.8M16.4 15l2.8 2.8M3 12h4M17 12h4M4.8 17.8 7.6 15M16.4 9l2.8-2.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function Drop({ size = 22 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 3s6 6.2 6 10.2A6 6 0 0 1 6 13.2C6 9.2 12 3 12 3Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function Bell({ size = 20 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M6 16.5h12l-1.2-2V10a4.8 4.8 0 0 0-9.6 0v4.5L6 16.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M10 16.5a2 2 0 0 0 4 0" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+export function Check({ size = 16 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3 8.2 6.2 11.5 13 4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** Paper-plane; rotate 90° clockwise from northwest → northeast */
+export function SendIcon({ size = 20 }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      style={{ transform: "rotate(90deg)", transformOrigin: "center" }}
+    >
+      <path
+        d="M3.4 3.4 20.2 10.6l-8 1.9L10.3 20.6 3.4 3.4Z"
+        stroke="currentColor"
+        strokeWidth="1.85"
+        strokeLinejoin="round"
+      />
+      <path d="M12.2 12.5 20.2 10.6" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function MenuIcon({ size = 18 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function CloseIcon({ size = 18 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M4.5 4.5 13.5 13.5M13.5 4.5 4.5 13.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function MoonIcon({ size = 18, className }: IconProps) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M15.7 3.5a7.6 7.6 0 1 0 5.1 12.2A6.3 6.3 0 0 1 15.7 3.5Z"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function SunIcon({ size = 18, className }: IconProps) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="3.2" stroke="currentColor" strokeWidth="1.7" />
+      <path
+        d="M12 2.75v2.05M12 19.2v2.05M4.15 4.15l1.45 1.45M18.4 18.4l1.45 1.45M2.75 12h2.05M19.2 12h2.05M4.15 19.85l1.45-1.45M18.4 5.6l1.45-1.45"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}

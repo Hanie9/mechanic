@@ -1,0 +1,19 @@
+name: garazhe
+
+services:
+  web:
+    build: .
+    image: garazhe/web:latest
+    container_name: garazhe-web
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+    networks:
+      - edge
+
+networks:
+  edge:
+    name: hokm-arena_web
+    external: true
