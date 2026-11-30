@@ -9,10 +9,10 @@ import { THINK_MS, site } from "@/lib/site";
 import { activeCars, useGarage } from "@/lib/store";
 
 const phrases = [
-  "خواندن نشانه…",
-  "تطبیق با مدل خودرو…",
-  "جدا کردن حدس از هشدار…",
-  "نوشتن جواب روشن…",
+  "داره نشانه رو می‌خونه…",
+  "با مدل ماشینت جور می‌کنه…",
+  "حدس رو از هشدار جدا می‌کنه…",
+  "جواب روشن می‌نویسه…",
 ];
 
 const prompts = [
@@ -154,7 +154,7 @@ export function AiDesk() {
     event?.preventDefault();
     const result = ask(nextText, selected);
     if (!result.ok) {
-      setNotice(result.reason === "quota" ? "سؤال امروز تمام شده." : "هنوز جواب قبلی در راه است.");
+      setNotice(result.reason === "quota" ? "سؤال امروز تموم شده." : "هنوز جواب قبلی داره میاد.");
       return;
     }
     setText("");
@@ -188,7 +188,7 @@ export function AiDesk() {
                 <span className="chat-status">آنلاین</span>
               </div>
               <p>
-                همراه هوشمند {site.name}
+                همراه ماشینت تو {site.name}
                 {carLabel ? (
                   <>
                     {" "}
@@ -214,7 +214,7 @@ export function AiDesk() {
         {cars.length > 1 ? (
           <div className="chat-car-pick">
             <Pick
-              label="خودرو این گفتگو"
+              label="ماشین این گفتگو"
               value={selected}
               options={cars.map((car) => ({ value: car.id, label: car.model }))}
               onChange={setCarId}
@@ -230,9 +230,9 @@ export function AiDesk() {
               </span>
               <div className="chat-orbit-ring" />
             </div>
-            <h2>سلام؛ من {site.assistant} هستم</h2>
+            <h2>سلام؛ من {site.assistant}‌ام</h2>
             <p>
-              چراغ، صدا، لرزش یا بو را بگو. جواب ساده می‌دهم. اگر جدی بود، می‌گویم با پشتیبان حرف بزنی.
+              چراغ، صدا، لرزش یا بو رو بگو. جواب ساده می‌دم. اگه جدی بود، می‌گم با پشتیبان حرف بزن.
             </p>
             <div className="chat-prompt-rail">
               {prompts.map((item) => (
@@ -337,16 +337,16 @@ export function AiDesk() {
 
       {quotaDone ? (
         <div className="chat-limit" role="status">
-          <h2>سؤال امروز تمام شد</h2>
+          <h2>سؤال امروز تموم شد</h2>
           <p>
             {user.plan === "paid"
-              ? "فردا دوباره ده سؤال داری. تا آن موقع می‌تونی به پشتیبان پیام بدهی."
-              : "فردا یک سؤال تازه داری، یا اشتراک ماهانه بگیر تا هر روز ده سؤال داشته باشی."}
+              ? "فردا دوباره ده تا سؤال داری. تا اون موقع می‌تونی به پشتیبان پیام بدی."
+              : "فردا یه سؤال تازه داری، یا اشتراک ماهانه بگیر تا هر روز ده تا سؤال داشته باشی."}
           </p>
           <div className="chat-limit-actions">
             {user.plan === "free" ? (
               <Link className="btn btn-brass" href="/garage/plan">
-                دیدن اشتراک ماهانه
+                اشتراک ماهانه رو ببین
               </Link>
             ) : null}
             <Link className="btn btn-ghost" href="/garage/human">
@@ -370,7 +370,7 @@ export function AiDesk() {
               ref={inputRef}
               rows={1}
               dir="rtl"
-              placeholder="نشانه ماشینت را بنویس…"
+              placeholder="نشانه ماشینت رو بنویس…"
               value={text}
               disabled={thinking}
               aria-label="پیام برای دستیار"

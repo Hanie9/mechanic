@@ -8,7 +8,7 @@ import { activeCars, humanNeedsReply, useGarage } from "@/lib/store";
 
 const quickReplies = [
   "سلام، پیام‌ت رسید.",
-  "مدل و سال را بگو.",
+  "مدل و سال رو بگو.",
   "فعلاً رانندگی سخت نکن.",
   "اگر چراغ روشن است بایست.",
 ] as const;
@@ -154,7 +154,7 @@ export function AdminChatDesk({ phone }: { phone: string }) {
                   {initial}
                 </span>
                 <h2>گفتگو با {name}</h2>
-                <p>هنوز پیامی رد و بدل نشده. اولین جواب را بفرست یا منتظر سؤال کاربر بمان.</p>
+                <p>هنوز پیامی رد و بدل نشده. اولین جواب رو بفرست یا منتظر سؤال کاربر بمون.</p>
               </div>
             ) : null}
 
@@ -214,7 +214,7 @@ export function AdminChatDesk({ phone }: { phone: string }) {
             rows={1}
             dir="rtl"
             value={text}
-            placeholder="جواب پشتیبان را بنویس…"
+            placeholder="جواب پشتیبان رو بنویس…"
             aria-label="جواب برای کاربر"
             onChange={(event) => setText(event.target.value)}
             onFocus={() => document.documentElement.classList.add("kb-open")}

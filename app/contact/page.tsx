@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/contact-form";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "تماس با ما",
+  title: "تماس",
   description: `آدرس کارگاه ${site.name}، ساعت کاری و فرم پیام.`,
 };
 
@@ -13,10 +13,10 @@ export default function ContactPage() {
     <Marketing>
       <section className="page-hero">
         <div className="wrap">
-          <p className="kicker">تماس با ما</p>
-          <h1>کارگاه این‌جاست</h1>
+          <p className="kicker">تماس</p>
+          <h1>کارگاه اینجاست</h1>
           <p className="lede">
-            برای نوبت حضوری یا سؤال درباره طرح‌ها پیام بگذار. پاسخ دستیار داخل گاراژه است، نه این فرم.
+            برای نوبت حضوری یا سؤال راجع به طرح‌ها پیام بذار. جواب دستیار تو خود گاراژه‌ست، نه این فرم.
           </p>
         </div>
       </section>
@@ -24,7 +24,7 @@ export default function ContactPage() {
         <div className="wrap contact-grid">
           <aside className="panel" style={{ display: "grid", gap: "1rem", alignContent: "start" }}>
             <div>
-              <h2 style={{ fontSize: "1.05rem" }}>نشانی</h2>
+              <h2 style={{ fontSize: "1.05rem" }}>آدرس</h2>
               <p className="quiet">{site.address}</p>
             </div>
             <div>
@@ -32,7 +32,7 @@ export default function ContactPage() {
               <p className="quiet">{site.hours}</p>
             </div>
             <div>
-              <h2 style={{ fontSize: "1.05rem" }}>تلفن و نامه</h2>
+              <h2 style={{ fontSize: "1.05rem" }}>تلفن و ایمیل</h2>
               <p className="quiet">
                 <a href={`tel:${site.phone}`}>{site.phoneLabel}</a>
                 <br />

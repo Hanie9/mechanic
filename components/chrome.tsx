@@ -9,10 +9,10 @@ import { site } from "@/lib/site";
 import { useGarage } from "@/lib/store";
 
 const links = [
-  { href: "/#how", label: "چطور کار می‌کند", hint: "از نشانه تا آچار", no: "۰۱" },
-  { href: "/#plans", label: "تعرفه", hint: "آزاد یا ماهانه", no: "۰۲" },
-  { href: "/about", label: "درباره ما", hint: "داستان گاراژه", no: "۰۳" },
-  { href: "/contact", label: "تماس با ما", hint: "کارگاه و پیام", no: "۰۴" },
+  { href: "/#samples", label: "نمونه سؤال", hint: "چیزایی که می‌پرسن", no: "۰۱" },
+  { href: "/#plans", label: "قیمت‌ها", hint: "رایگان یا ماهانه", no: "۰۲" },
+  { href: "/about", label: "درباره ما", hint: "گاراژه چیه", no: "۰۳" },
+  { href: "/contact", label: "تماس", hint: "کارگاه و پیام", no: "۰۴" },
 ];
 
 const scrollMemory = new Map<string, number>();
@@ -167,7 +167,7 @@ export function SiteHeader() {
             </div>
             <div className="menu-drawer-foot">
               <Link className="btn btn-brass menu-drawer-cta" href="/auth" onClick={close}>
-                شروع رایگان
+                رایگان شروع کن
               </Link>
             </div>
           </nav>
@@ -215,16 +215,16 @@ export function SiteFooter() {
       <div className="wrap footer-grid">
         <div className="footer-brand">
           <Brand />
-          <p>نشانه را از دستیار بپرس؛ کار جدی را به میز انسان بسپار. گاراژه، همراه روشنِ خودروی توست.</p>
+          <p>نشانه ماشینت رو از دستیار بپرس؛ کار جدی رو بسپار به آدم واقعی. گاراژه همون همراه ماشینته.</p>
         </div>
         <div className="footer-cols">
           <div>
-            <h3>نقشه سایت</h3>
-            <nav className="footer-links" aria-label="نقشه سایت">
-              <Link href="/#how">چطور کار می‌کند</Link>
-              <Link href="/#plans">تعرفه</Link>
+            <h3>صفحه‌ها</h3>
+            <nav className="footer-links" aria-label="صفحه‌ها">
+              <Link href="/#samples">نمونه سؤال</Link>
+              <Link href="/#plans">قیمت‌ها</Link>
               <Link href="/about">درباره ما</Link>
-              <Link href="/contact">تماس با ما</Link>
+              <Link href="/contact">تماس</Link>
             </nav>
           </div>
           <div>
@@ -243,7 +243,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="wrap legal">
-        پاسخ‌های دستیار جای تشخیص مکانیک را نمی‌گیرند. {site.name} نسخه نمایشی رابط است.
+        جواب دستیار جای مکانیک رو نمی‌گیره. {site.name} فعلاً یه نسخه نمایشیه.
       </div>
     </footer>
   );

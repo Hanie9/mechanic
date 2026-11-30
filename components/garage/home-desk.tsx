@@ -20,9 +20,9 @@ export function HomeDesk() {
   return (
     <div className="home-stage">
       <header className="desk-intro home-intro">
-        <p className="kicker">مدیریت حساب</p>
+        <p className="kicker">حسابت</p>
         <h1>سلام {user.firstName}</h1>
-        <p className="lede desk-lede">وضعیت اشتراک و ماشینت را یک‌جا ببین.</p>
+        <p className="lede desk-lede">اشتراک و ماشینت رو یه‌جا ببین.</p>
       </header>
 
       <article className="manage-card" aria-label="وضعیت حساب">
@@ -61,7 +61,7 @@ export function HomeDesk() {
             <span style={{ width: `${100 - usedPct}%` }} />
           </div>
           <p className="manage-quota-hint">
-            امروز {faNum(aiUsed)} سؤال پرسیده‌ای
+            امروز {faNum(aiUsed)} تا سؤال پرسیدی
             {car ? ` · ${car.model}${car.year ? ` ${faDigits(car.year)}` : ""}` : ""}
           </p>
         </div>
@@ -69,7 +69,7 @@ export function HomeDesk() {
         <dl className="manage-facts">
           <div>
             <dt>مدل ماشین</dt>
-            <dd>{car ? car.model : "ثبت نشده"}</dd>
+            <dd>{car ? car.model : "هنوز نزدی"}</dd>
           </div>
           <div>
             <dt>سال ساخت</dt>
@@ -81,25 +81,25 @@ export function HomeDesk() {
       {!car ? (
         <article className="panel empty-bay">
           <h2>هنوز ماشینی نداری</h2>
-          <p>با ثبت مدل، می‌تونی سؤال بپرسی و جواب بگیری.</p>
+          <p>مدل رو بزن تا بتونی سؤال بپرسی و جواب بگیری.</p>
           <Link className="btn btn-brass" href="/garage/cars">
-            افزودن ماشین
+            ماشین اضافه کن
           </Link>
         </article>
       ) : null}
 
       <section className="manage-actions" aria-label="میانبرهای مدیریت">
-        <p className="manage-section-label">تنظیمات سریع</p>
+        <p className="manage-section-label">میانبرها</p>
         <div className="home-shortcuts">
           <Link className="home-shortcut" href="/garage/plan">
             <span className="home-shortcut-ico" aria-hidden="true">
               <Gear size={18} />
             </span>
             <span>
-              <strong>مدیریت اشتراک</strong>
+              <strong>اشتراک</strong>
               <small>
                 {user.plan === "paid"
-                  ? "طرح ماهانه فعال است"
+                  ? "طرح ماهانه فعاله"
                   : `رایگان · تا ${faNum(aiLimit)} سؤال در روز`}
               </small>
             </span>
@@ -119,9 +119,9 @@ export function HomeDesk() {
               <small>
                 {car
                   ? cars.length > 1
-                    ? `${faNum(cars.length)} ماشین ثبت‌شده`
-                    : "مدل و سال را به‌روز کن"
-                  : "مدل و سال را اضافه کن"}
+                    ? `${faNum(cars.length)} تا ماشین ثبت شده`
+                    : "مدل و سال رو عوض کن"
+                  : "مدل و سال رو اضافه کن"}
               </small>
             </span>
             <span className="home-shortcut-go" aria-hidden="true">

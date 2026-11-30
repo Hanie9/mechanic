@@ -101,7 +101,7 @@ export function AuthFlow() {
   if (!ready) {
     return (
       <Intake>
-        <div className="loader intake-loader">در حال باز کردن در گاراژه…</div>
+        <div className="loader intake-loader">داره در گاراژه باز می‌شه…</div>
       </Intake>
     );
   }
@@ -113,15 +113,15 @@ export function AuthFlow() {
       <Intake>
         <div className="intake-copy">
           <p className="kicker">سلام {user.firstName}</p>
-          <h1>{car ? "ماشینت آماده‌ست" : "خوش آمدی"}</h1>
+          <h1>{car ? "ماشینت آماده‌ست" : "خوش اومدی"}</h1>
           <p className="quiet">
             {car
-              ? `${car.model} ثبت شده. برو سؤال بپرس — جواب ساده و سریع می‌گیری.`
-              : "اول مدل ماشینت را بنویس، بعد می‌تونی سؤال بپرسی."}
+              ? `${car.model} ثبت شد. برو سؤال بپرس — جواب ساده و سریع می‌گیری.`
+              : "اول مدل ماشینت رو بنویس، بعد می‌تونی سؤال بپرسی."}
           </p>
           <div className="intake-actions">
             <Link className="btn btn-brass" href={car ? "/garage/ai" : "/garage/cars"}>
-              {car ? "سؤال بپرس" : "افزودن ماشین"}
+              {car ? "سؤال بپرس" : "ماشین اضافه کن"}
             </Link>
             <button className="text-action" type="button" onClick={logout}>
               خروج
@@ -147,7 +147,7 @@ export function AuthFlow() {
     event.preventDefault();
     const next = toEnDigits(phone).replace(/\D/g, "");
     if (!/^09\d{9}$/.test(next)) {
-      setError("شماره را با ۰۹ و ۱۱ رقم وارد کن.");
+      setError("شماره رو با ۰۹ و ۱۱ رقم وارد کن.");
       return;
     }
     setPhone(next);
@@ -162,7 +162,7 @@ export function AuthFlow() {
     const next = toEnDigits(code).replace(/\D/g, "");
     const result = verifyOtp(next);
     if (result === "invalid") {
-      setError("کد درست نیست. همان عددی را بزن که در پیامک آزمایشی آمده.");
+      setError("کد درست نیست. همون عددی رو بزن که تو پیامک آزمایشی اومده.");
       setShake(true);
       window.setTimeout(() => setShake(false), 400);
       return;
@@ -182,7 +182,7 @@ export function AuthFlow() {
     const lastName = String(data.get("lastName") ?? "").trim();
     const model = String(data.get("model") ?? "").trim();
     if (firstName.length < 2 || lastName.length < 2 || model.length < 2) {
-      setError("نام، نام خانوادگی و مدل خودرو را کامل بنویس.");
+      setError("اسم، فامیل و مدل ماشین رو کامل بنویس.");
       return;
     }
     const ok = completeProfile({ firstName, lastName, model });
@@ -199,19 +199,19 @@ export function AuthFlow() {
   return (
     <Intake>
       <div className="intake-copy">
-        <p className="kicker">پذیرش {site.name}</p>
-        <h1>در را با شماره باز کن</h1>
-        <p className="quiet">سه قدم کوتاه: موبایل، کد، و مدل ماشین. اگر قبلاً آمده باشی همان‌جا وارد می‌شوی.</p>
+        <p className="kicker">ورود به {site.name}</p>
+        <h1>در رو با شماره باز کن</h1>
+        <p className="quiet">سه قدم کوتاه: موبایل، کد، و مدل ماشین. قبلاً اومده باشی همون‌جا میای تو.</p>
         <ul className="intake-points" aria-hidden="true">
           <li>بدون فرم طولانی</li>
-          <li>یک پرسش رایگان هر روز</li>
+          <li>روزی یه سؤال رایگان</li>
           <li>دستیار برای سؤال فوری</li>
         </ul>
       </div>
 
       <div className={`auth-card job-card${shake ? " shake" : ""}`}>
         <div className="job-strip">
-          <span>برگه پذیرش</span>
+          <span>ورود</span>
           <b>قدم {stepMarks[active - 1]} از ۳</b>
         </div>
         <ol className="steps-track" aria-label="مراحل ورود">
@@ -231,7 +231,7 @@ export function AuthFlow() {
           <form onSubmit={submitPhone} className="auth-form">
             <div>
               <h2>شماره موبایل</h2>
-              <p className="quiet">فقط ۱۱ رقم با ۰۹. اگر قبلاً آمده باشی مستقیم وارد می‌شوی.</p>
+              <p className="quiet">فقط ۱۱ رقم با ۰۹. قبلاً اومده باشی مستقیم میای تو.</p>
             </div>
             <label className="field">
               <span>موبایل</span>
@@ -250,7 +250,7 @@ export function AuthFlow() {
               </p>
             ) : null}
             <button className="btn btn-brass auth-btn" type="submit">
-              دریافت کد
+              کد بگیر
             </button>
           </form>
         ) : null}
@@ -264,7 +264,7 @@ export function AuthFlow() {
             <div className="sms">
               <div>کد ورود به {site.name}</div>
               <strong>{otp.code}</strong>
-              <div className="quiet">در نسخه واقعی این عدد فقط روی گوشی می‌آید.</div>
+              <div className="quiet">تو نسخه واقعی این عدد فقط رو گوشی میاد.</div>
             </div>
             <label className="field">
               <span>کد</span>
@@ -284,7 +284,7 @@ export function AuthFlow() {
               </p>
             ) : null}
             <button className="btn btn-brass auth-btn" type="submit">
-              تأیید کد
+              کد رو تأیید کن
             </button>
             <button
               className="text-action"
@@ -294,7 +294,7 @@ export function AuthFlow() {
                 setError("");
               }}
             >
-              اصلاح شماره
+              شماره رو عوض کن
             </button>
           </form>
         ) : null}
@@ -302,19 +302,19 @@ export function AuthFlow() {
         {step === "profile" ? (
           <form onSubmit={submitProfile} className="auth-form">
             <div>
-              <h2>نام و مدل ماشین</h2>
-              <p className="quiet">این شماره تازه است. در نسخه رایگان فقط یک ماشین ثبت می‌شود.</p>
+              <h2>اسم و مدل ماشین</h2>
+              <p className="quiet">این شماره جدیده. تو نسخه رایگان فقط یه ماشین ثبت می‌شه.</p>
             </div>
             <label className="field">
-              <span>نام</span>
+              <span>اسم</span>
               <input name="firstName" autoComplete="given-name" required />
             </label>
             <label className="field">
-              <span>نام خانوادگی</span>
+              <span>فامیل</span>
               <input name="lastName" autoComplete="family-name" required />
             </label>
             <label className="field">
-              <span>مدل خودرو</span>
+              <span>مدل ماشین</span>
               <input name="model" placeholder="مثلاً پژو ۲۰۶" required autoComplete="off" />
             </label>
             {error ? (
@@ -323,7 +323,7 @@ export function AuthFlow() {
               </p>
             ) : null}
             <button className="btn btn-brass auth-btn" type="submit">
-              ورود به گاراژه
+              برو تو گاراژه
             </button>
           </form>
         ) : null}

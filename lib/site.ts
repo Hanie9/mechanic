@@ -1,6 +1,6 @@
 export const site = {
   name: "گاراژه",
-  tagline: "همراه هوشمند خودرو",
+  tagline: "همراه ماشینت",
   assistant: "دستیار",
   phone: "02191090000",
   phoneLabel: "۰۲۱ ۹۱۰۹ ۰۰۰۰",

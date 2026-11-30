@@ -7,10 +7,10 @@ import { activeCars, useGarage } from "@/lib/store";
 import { site } from "@/lib/site";
 
 const topicPrompts = [
-  { title: "صدا و لرزش", hint: "سوت، تق‌تق، لرزش", text: "از ماشین صدا یا لرزش غیرعادی می‌آید." },
-  { title: "روغن و سرویس", hint: "چراغ روغن و کارکرد", text: "برای روغن و سرویس دوره‌ای راهنمایی می‌خواهم." },
-  { title: "برق و باتری", hint: "استارت و دینام", text: "صبح‌ها استارت ضعیف می‌زند، ممکن است باتری باشد؟" },
-  { title: "ترمز", hint: "سوت یا نرم شدن پدال", text: "ترمز رفتار عجیب دارد و نگرانم." },
+  { title: "صدا و لرزش", hint: "سوت، تق‌تق، لرزش", text: "از ماشین صدا یا لرزش عجیب میاد." },
+  { title: "روغن و سرویس", hint: "چراغ روغن و کارکرد", text: "برای روغن و سرویس دوره‌ای راهنمایی می‌خوام." },
+  { title: "برق و باتری", hint: "استارت و دینام", text: "صبح‌ها استارت ضعیف می‌زنه، ممکنه باتری باشه؟" },
+  { title: "ترمز", hint: "سوت یا نرم شدن پدال", text: "ترمز رفتار عجیب داره و نگرانم." },
 ] as const;
 
 function formatClock(at?: number) {
@@ -60,7 +60,7 @@ export function HumanDesk() {
     if (!user) return;
     const ok = sendHuman(messages.length ? "" : nextTopic, nextText);
     if (!ok) {
-      setNotice("یک جمله درباره مشکل بنویس.");
+      setNotice("یه جمله درباره مشکل بنویس.");
       return;
     }
     setText("");
@@ -90,8 +90,8 @@ export function HumanDesk() {
               </span>
               <div className="chat-top-copy">
                 <div className="chat-top-title">
-                  <h1>پشتیبانی انسانی</h1>
-                  <span className="chat-status">{waiting ? "در صف" : "آنلاین"}</span>
+                  <h1>آدم واقعی</h1>
+                  <span className="chat-status">{waiting ? "تو صف" : "آنلاین"}</span>
                 </div>
                 <p>
                   کارگاه {site.name}
@@ -114,8 +114,8 @@ export function HumanDesk() {
                 </span>
                 <div className="chat-orbit-ring" />
               </div>
-              <h2>مشکل ماشینت را بنویس</h2>
-              <p>یک نفر از کارگاه می‌خواند و جواب می‌دهد — نه ربات.</p>
+              <h2>مشکل ماشینت رو بنویس</h2>
+              <p>یکی از کارگاه می‌خونه و جواب می‌ده — نه ربات.</p>
               <div className="chat-prompt-rail">
                 {topicPrompts.map((item) => (
                   <button
@@ -214,7 +214,7 @@ export function HumanDesk() {
             ref={inputRef}
             rows={1}
             dir="rtl"
-            placeholder="نشانه یا مشکل ماشینت را بنویس…"
+            placeholder="نشانه یا مشکل ماشینت رو بنویس…"
             value={text}
             aria-label="پیام برای پشتیبان"
             onChange={(event) => setText(event.target.value)}

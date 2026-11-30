@@ -14,7 +14,7 @@ export function ContactForm() {
     const phone = toEnDigits(String(data.get("phone") ?? "")).replace(/\D/g, "");
     const message = String(data.get("message") ?? "").trim();
     if (name.length < 2 || message.length < 8 || !/^09\d{9}$/.test(phone)) {
-      setError("نام، شماره موبایل ۱۱ رقمی با ۰۹، و یک شرح کوتاه لازم است.");
+      setError("اسم، موبایل ۱۱ رقمی با ۰۹، و یه توضیح کوتاه لازم داری.");
       return;
     }
     setError("");
@@ -24,8 +24,8 @@ export function ContactForm() {
   if (sent) {
     return (
       <div className="panel">
-        <h2 style={{ fontSize: "1.4rem" }}>پیام روی میز کارگاه نشست</h2>
-        <p className="quiet">در این نسخه پیام ذخیرهٔ سرور نمی‌شود. برای کار فوری با شماره کارگاه تماس بگیر.</p>
+        <h2 style={{ fontSize: "1.4rem" }}>پیامت رسید روی میز کارگاه</h2>
+        <p className="quiet">تو این نسخه پیام روی سرور ذخیره نمی‌شه. کار فوری داشتی با شماره کارگاه زنگ بزن.</p>
       </div>
     );
   }
@@ -33,7 +33,7 @@ export function ContactForm() {
   return (
     <form className="panel" onSubmit={onSubmit} style={{ display: "grid", gap: "0.8rem" }}>
       <label className="field">
-        <span>نام</span>
+        <span>اسم</span>
         <input name="name" autoComplete="name" required />
       </label>
       <label className="field">
@@ -50,7 +50,7 @@ export function ContactForm() {
         </p>
       ) : null}
       <button className="btn btn-brass" type="submit">
-        فرستادن پیام
+        بفرست
       </button>
     </form>
   );

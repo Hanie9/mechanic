@@ -7,7 +7,7 @@ import { faNum } from "@/lib/format";
 import { PRICE, site } from "@/lib/site";
 
 const samples = [
-  "چراغ روغن روشن شده؛ می‌تونم برونم یا باید وایسم؟",
+  "چراغ روغن روشن شده؛ می‌تونم راه برم یا باید وایسم؟",
   "وقتی ترمز می‌گیرم سوت می‌کشه؛ خطرناکه؟",
   "صبح‌ها ماشین سرد می‌لرزه؛ از چی می‌تونه باشه؟",
   "آمپر آب بالا می‌ره؛ فن کار می‌کنه؟",
@@ -50,12 +50,12 @@ export function Landing() {
             <span>{site.name}</span>
           </p>
           <h1>
-            نشانه ماشینت را بفهم
+            بفهم ماشینت چی می‌گه
             <br />
-            قبل از کنار جاده
+            قبل از اینکه کنار جاده بمونی
           </h1>
           <p className="lede">
-            یک پیام به دستیار بده. اگر کار از حرف گذشت، مکانیک انسان همان پرونده را ادامه می‌دهد.
+            یه پیام بده به دستیار. اگه کار جدی بود، یه آدم واقعی همون موضوع رو ادامه می‌ده.
           </p>
         </div>
       </section>
@@ -66,8 +66,10 @@ export function Landing() {
             <div className="section-head">
               <div>
                 <p className="kicker">نمونه سؤال</p>
-                <h2>همین‌ها را می‌پرسند</h2>
-                <p className="section-lede">نشانه را بگو؛ جواب ساده می‌گیری. اگر جدی بود، پشتیبانی انسان ادامه می‌دهد.</p>
+                <h2>اینا رو معمولاً می‌پرسن</h2>
+                <p className="section-lede">
+                  بگو ماشین چی نشون می‌ده؛ جواب ساده می‌گیری. اگه جدی بود، پشتیبانی آدم واقعی می‌گیره.
+                </p>
               </div>
             </div>
           </Reveal>
@@ -86,50 +88,50 @@ export function Landing() {
           <Reveal>
             <div className="section-head">
               <div>
-                <p className="kicker">تعرفه شفاف</p>
-                <h2>از رایگان شروع کن، وقتی لازم شد ارتقا بده</h2>
+                <p className="kicker">قیمت‌ها</p>
+                <h2>رایگان شروع کن، لازم شد ارتقا بده</h2>
               </div>
             </div>
           </Reveal>
           <div className="plan-grid">
             <Reveal>
               <article className="plan">
-                <h3>آزاد</h3>
+                <h3>رایگان</h3>
                 <div className="price">
                   ۰ <span>تومان</span>
                 </div>
                 <ul className="list">
                   <li>
-                    <Check /> یک خودرو
+                    <Check /> یه ماشین
                   </li>
                   <li>
-                    <Check /> یک پرسش هوشمند در روز
+                    <Check /> روزی یه سؤال از دستیار
                   </li>
                   <li>
-                    <Check /> میز پشتیبانی انسان
+                    <Check /> پیام به پشتیبانی آدم واقعی
                   </li>
                 </ul>
               </article>
             </Reveal>
             <Reveal delay={90}>
               <article className="plan featured">
-                <span className="pill">پیشنهاد گاراژه</span>
+                <span className="pill">پیشنهاد خودمون</span>
                 <h3 style={{ marginTop: "0.8rem" }}>ماهانه</h3>
                 <div className="price">
                   {faNum(PRICE)} <span>تومان در ماه</span>
                 </div>
                 <ul className="list">
                   <li>
-                    <Check /> تا {faNum(8)} خودرو
+                    <Check /> تا {faNum(8)} تا ماشین
                   </li>
                   <li>
-                    <Check /> ده پرسش هوشمند روزانه
+                    <Check /> روزی ده تا سؤال
                   </li>
                   <li>
                     <Check /> یادآور روغن، بیمه و معاینه
                   </li>
                   <li>
-                    <Check /> میز پشتیبانی انسان
+                    <Check /> پیام به پشتیبانی آدم واقعی
                   </li>
                 </ul>
               </article>
@@ -137,7 +139,6 @@ export function Landing() {
           </div>
         </div>
       </section>
-
     </Marketing>
   );
 }

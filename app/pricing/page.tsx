@@ -16,8 +16,8 @@ export default function PricingPage() {
       <section className="page-hero">
         <div className="wrap">
           <p className="kicker">قیمت ساده</p>
-          <h1>از رایگان شروع کن، وقتی لازم شد ارتقا بده</h1>
-          <p className="lede">این بخش جدا شد تا صفحه اصلی کوتاه و متمرکز بماند.</p>
+          <h1>رایگان شروع کن، لازم شد ارتقا بده</h1>
+          <p className="lede">این بخش جدا شده تا صفحه اصلی کوتاه و خلوت بمونه.</p>
         </div>
       </section>
 
@@ -31,10 +31,10 @@ export default function PricingPage() {
               </div>
               <ul className="list">
                 <li>
-                  <Check /> یک ماشین
+                  <Check /> یه ماشین
                 </li>
                 <li>
-                  <Check /> یک سؤال در روز
+                  <Check /> روزی یه سؤال
                 </li>
                 <li>
                   <Check /> پیام به پشتیبان
@@ -42,17 +42,17 @@ export default function PricingPage() {
               </ul>
             </article>
             <article className="plan featured">
-              <span className="pill">پیشنهاد گاراژه</span>
+              <span className="pill">پیشنهاد خودمون</span>
               <h3 style={{ marginTop: "0.8rem" }}>ماهانه</h3>
               <div className="price">
                 {faNum(PRICE)} <span>تومان در ماه</span>
               </div>
               <ul className="list">
                 <li>
-                  <Check /> تا {faNum(8)} ماشین
+                  <Check /> تا {faNum(8)} تا ماشین
                 </li>
                 <li>
-                  <Check /> ده سؤال در روز
+                  <Check /> روزی ده تا سؤال
                 </li>
                 <li>
                   <Check /> یادآور روغن، بیمه و معاینه
@@ -66,7 +66,7 @@ export default function PricingPage() {
 
           <div className="hero-actions" style={{ marginTop: "1rem" }}>
             <Link className="btn btn-brass" href="/auth">
-              شروع رایگان
+              رایگان شروع کن
             </Link>
             <Link className="btn btn-ghost" href="/contact">
               تماس با کارگاه

@@ -71,16 +71,16 @@ function ClosedBay() {
               <b />
             </span>
           </div>
-          <p className="closed-chip">{farewell ? "چراغ خاموش شد" : "در بسته است"}</p>
-          <h1>{farewell ? "در گاراژه بسته شد" : "در گاراژه بسته است"}</h1>
+          <p className="closed-chip">{farewell ? "چراغ خاموش شد" : "در بسته‌ست"}</p>
+          <h1>{farewell ? "در گاراژه بسته شد" : "در گاراژه بسته‌ست"}</h1>
           <p className="closed-lede">
             {farewell
-              ? "اطلاعاتت روی همین گوشی مانده. هر وقت خواستی با همان شماره دوباره بیا داخل."
-              : "با شماره موبایل وارد شو. اگر قبلاً آمده باشی، همان‌جا داخل می‌آیی."}
+              ? "اطلاعاتت رو همین گوشی مونده. هر وقت خواستی با همون شماره دوباره بیا تو."
+              : "با شماره موبایل بیا تو. قبلاً اومده باشی همون‌جا میای داخل."}
           </p>
           <div className="closed-actions">
             <Link className="closed-cta" href="/auth">
-              <span>{farewell ? "باز کردن دوباره" : "ورود با موبایل"}</span>
+              <span>{farewell ? "دوباره باز کن" : "ورود با موبایل"}</span>
               <span className="closed-cta-go" aria-hidden="true">
                 <svg viewBox="0 0 16 16">
                   <path d="M12.25 8H4.25M7.1 4.7 3.8 8l3.3 3.3" />
@@ -340,7 +340,7 @@ export function GarageShell({ children }: { children: React.ReactNode }) {
     return (
       <div className="loader">
         <Gear />
-        <div>روشن کردن چراغ گاراژه…</div>
+        <div>چراغ گاراژه داره روشن می‌شه…</div>
       </div>
     );
   }
@@ -438,9 +438,9 @@ export function GarageShell({ children }: { children: React.ReactNode }) {
                 <div className="bell-panel">
                   <strong>خبرهای نزدیک</strong>
                   {user.plan !== "paid" ? (
-                    <p className="quiet">یادآور در طرح ماهانه روشن می‌شود.</p>
+                    <p className="quiet">یادآور تو طرح ماهانه روشن می‌شه.</p>
                   ) : soon.length === 0 ? (
-                    <p className="quiet">برای دو هفته آینده خبری نیست.</p>
+                    <p className="quiet">تا دو هفته دیگه خبری نیست.</p>
                   ) : (
                     soon.map((item) => (
                       <Link key={item.id} className="menu-row" href="/garage/reminders" onClick={() => setBellOpen(false)}>
@@ -527,11 +527,11 @@ export function GarageShell({ children }: { children: React.ReactNode }) {
             </div>
             <div className="menu-drawer-foot">
               <p className="menu-quota">
-                {`امروز ${faNum(user.plan === "paid" ? 10 : 1)} سؤال می‌تونی بپرسی`}
+                {`امروز ${faNum(user.plan === "paid" ? 10 : 1)} تا سؤال می‌تونی بپرسی`}
               </p>
               <div className="menu-foot-links">
                 <Link href="/" onClick={close}>
-                  بازگشت به سایت
+                  برگرد به سایت
                 </Link>
                 <button
                   type="button"

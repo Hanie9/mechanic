@@ -79,12 +79,12 @@ export function AdminInboxDesk() {
             <ChatIcon size={28} />
           </span>
           <h2>هنوز پیامی نیامده</h2>
-          <p>وقتی کاربر از مسیر پشتیبانی انسانی سؤال بفرستد، اینجا ظاهر می‌شود.</p>
+          <p>وقتی کاربر از مسیر پشتیبانی آدم واقعی سؤال بفرسته، اینجا میاد.</p>
         </article>
       ) : visible.length === 0 ? (
         <article className="panel empty-bay admin-empty">
           <h2>صف منتظر خالی است</h2>
-          <p>همه گفتگوها جواب داده شده‌اند. برای دیدن همه، فیلتر «همه» را بزن.</p>
+          <p>همه گفتگوها جواب داده شدن. برای دیدن همه، فیلتر «همه» رو بزن.</p>
           <button className="btn btn-ghost" type="button" onClick={() => setFilter("all")}>
             دیدن همه گفتگوها
           </button>

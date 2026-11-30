@@ -19,9 +19,9 @@ export function CarsDesk() {
   function onAdd(event: FormEvent) {
     event.preventDefault();
     const result = addCar(model, year);
-    if (result === "plan") setError("در نسخه رایگان فقط یک ماشین می‌ماند.");
-    else if (result === "max") setError(`حداکثر ${faNum(MAX_CARS)} ماشین می‌تونی اضافه کنی.`);
-    else if (result === "empty") setError("مدل را بنویس.");
+    if (result === "plan") setError("تو نسخه رایگان فقط یه ماشین می‌مونه.");
+    else if (result === "max") setError(`حداکثر ${faNum(MAX_CARS)} تا ماشین می‌تونی اضافه کنی.`);
+    else if (result === "empty") setError("مدل رو بنویس.");
     else {
       setModel("");
       setYear("");
@@ -38,8 +38,8 @@ export function CarsDesk() {
         </h1>
         <p className="quiet">
           {user.plan === "paid"
-            ? "می‌تونی چند ماشین داشته باشی و برای هرکدام سؤال بپرسی."
-            : "در نسخه رایگان یک ماشین ثبت می‌شود."}
+            ? "می‌تونی چند تا ماشین داشته باشی و برای هرکدوم سؤال بپرسی."
+            : "تو نسخه رایگان یه ماشین ثبت می‌شه."}
         </p>
       </div>
 
@@ -61,18 +61,18 @@ export function CarsDesk() {
                   <input name="model" defaultValue={car.model} required />
                 </label>
                 <label className="field">
-                  <span>سال، اگر می‌دانی</span>
+                  <span>سال، اگه می‌دونی</span>
                   <input name="year" dir="ltr" inputMode="numeric" defaultValue={car.year} maxLength={4} />
                 </label>
                 <div className="store-row">
                   <button className="btn btn-brass" type="submit">ذخیره</button>
-                  <button className="btn btn-ghost" type="button" onClick={() => setEditing(null)}>انصراف</button>
+                  <button className="btn btn-ghost" type="button" onClick={() => setEditing(null)}>بیخیال</button>
                 </div>
               </form>
             ) : (
               <>
                 <div className="meta">
-                  <span>{usable.has(car.id) ? "فعال" : "غیرفعال در نسخه رایگان"}</span>
+                  <span>{usable.has(car.id) ? "فعال" : "تو نسخه رایگان خاموشه"}</span>
                   {car.year ? <span>{faDigits(car.year)}</span> : null}
                 </div>
                 <div className="car-bay">
@@ -92,7 +92,7 @@ export function CarsDesk() {
 
         {user.plan === "paid" ? (
           <form className="panel" onSubmit={onAdd} style={{ display: "grid", gap: "0.7rem" }}>
-            <h2 style={{ fontSize: "1.15rem" }}>خودروی بعدی</h2>
+            <h2 style={{ fontSize: "1.15rem" }}>ماشین بعدی</h2>
             <div className="car-bay">
               <CarArt model={model} />
             </div>
@@ -105,13 +105,13 @@ export function CarsDesk() {
               <input dir="ltr" inputMode="numeric" maxLength={4} value={year} onChange={(event) => setYear(event.target.value.replace(/\D/g, "").slice(0, 4))} />
             </label>
             {error ? <p className="alert" role="alert">{error}</p> : null}
-            <button className="btn btn-brass" type="submit">افزودن</button>
+            <button className="btn btn-brass" type="submit">اضافه کن</button>
           </form>
         ) : (
           <article className="panel">
-            <h2 style={{ fontSize: "1.2rem" }}>ماشین دوم نیاز به اشتراک دارد</h2>
-            <p>نسخه رایگان یک ماشین دارد. با اشتراک ماهانه تا {faNum(MAX_CARS)} ماشین می‌تونی اضافه کنی.</p>
-            <Link className="btn btn-brass" href="/garage/plan">دیدن اشتراک ماهانه</Link>
+            <h2 style={{ fontSize: "1.2rem" }}>ماشین دوم اشتراک می‌خواد</h2>
+            <p>نسخه رایگان یه ماشین داره. با اشتراک ماهانه تا {faNum(MAX_CARS)} تا ماشین می‌تونی اضافه کنی.</p>
+            <Link className="btn btn-brass" href="/garage/plan">اشتراک ماهانه رو ببین</Link>
           </article>
         )}
       </div>

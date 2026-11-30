@@ -5,30 +5,30 @@ import { Spark, Wrench } from "@/components/icons";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "چطور کار می‌کند",
-  description: `مسیر استفاده از ${site.name} از نشانه تا اقدام.`,
+  title: "چطور کار می‌کنه",
+  description: `مسیر کار با ${site.name} از نشانه تا اقدام.`,
 };
 
 const flow = [
   {
     no: "۱",
-    title: "نشانه را بگو",
-    text: "چراغ، صدا، لرزش یا بو — همان چیزی که ماشین الان نشان می‌دهد.",
+    title: "بگو ماشین چی نشون می‌ده",
+    text: "چراغ، صدا، لرزش یا بو — همون چیزی که الان ماشین نشون می‌ده.",
   },
   {
     no: "۲",
-    title: "دستیار حدس اولیه می‌دهد",
-    text: "جواب روشن و قابل‌اجرا؛ بدون اصطلاح توخالی و بدون ترس اضافه.",
+    title: "دستیار یه حدس اولیه می‌ده",
+    text: "جواب روشن و قابل‌اجرا؛ بدون اصطلاح الکی و بدون ترساندن الکی.",
   },
   {
     no: "۳",
-    title: "اگر لازم شد، آچار",
-    text: "به پشتیبان پیام می‌دهی تا کار به تعمیرگاه برسد.",
+    title: "اگه لازم شد، آچار",
+    text: "به پشتیبان پیام می‌دی تا کار برسه به تعمیرگاه.",
   },
 ];
 
 const symptoms = [
-  { title: "چراغ روغن", hint: "ایست، سطح، نشتی" },
+  { title: "چراغ روغن", hint: "وایسا، سطح، نشتی" },
   { title: "سوت ترمز", hint: "لنت و دیسک" },
   { title: "استارت ضعیف", hint: "باتری و دینام" },
   { title: "لرزش سرد", hint: "احتراق و شمع" },
@@ -42,8 +42,8 @@ export default function HowPage() {
       <section className="page-hero">
         <div className="wrap">
           <p className="kicker">راهنما</p>
-          <h1>چطور {site.name} کار می‌کند؟</h1>
-          <p className="lede">این صفحه فقط مسیر کار را نشان می‌دهد تا صفحه اصلی شلوغ نباشد.</p>
+          <h1>{site.name} چطور کار می‌کنه؟</h1>
+          <p className="lede">این صفحه فقط مسیر کار رو نشون می‌ده تا صفحه اصلی شلوغ نشه.</p>
         </div>
       </section>
 
@@ -68,7 +68,7 @@ export default function HowPage() {
           <div className="section-head">
             <div>
               <p className="kicker">نمونه نشانه‌ها</p>
-              <h2>رایج‌ترین چیزهایی که می‌پرسی</h2>
+              <h2>اینا رو بیشتر از همه می‌پرسن</h2>
             </div>
           </div>
           <div className="symptom-grid">
@@ -92,8 +92,8 @@ export default function HowPage() {
                 </span>
                 <span className="pill">سؤال سریع</span>
               </div>
-              <h3>پرسش از دستیار</h3>
-              <p>پاسخ فوری برای وقتی که می‌خواهی بدانی ادامه رانندگی امن است یا نه.</p>
+              <h3>سؤال از دستیار</h3>
+              <p>جواب فوری برای وقتی که می‌خوای بدونی رانندگی امنه یا نه.</p>
             </article>
             <article className="shop-card">
               <div className="shop-card-top">
@@ -103,12 +103,12 @@ export default function HowPage() {
                 <span className="pill">پشتیبانی</span>
               </div>
               <h3>پیام به کارگاه</h3>
-              <p>وقتی مشکل جدی بود، مستقیم با پشتیبان انسانی ادامه می‌دهی.</p>
+              <p>اگه مشکل جدی بود، مستقیم با پشتیبان آدم واقعی ادامه می‌دی.</p>
             </article>
           </div>
           <div className="hero-actions" style={{ marginTop: "1rem" }}>
             <Link className="btn btn-brass" href="/auth">
-              شروع رایگان
+              رایگان شروع کن
             </Link>
           </div>
         </div>

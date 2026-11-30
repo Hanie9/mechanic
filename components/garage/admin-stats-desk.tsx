@@ -31,7 +31,7 @@ export function AdminStatsDesk() {
       <header className="desk-intro home-intro admin-intro">
         <p className="kicker">پنل ادمین</p>
         <h1>آمار گاراژه</h1>
-        <p className="lede desk-lede">نمای زنده کاربران و درآمد روی همین دستگاه.</p>
+        <p className="lede desk-lede">کاربرا و درآمد رو همین دستگاه، زنده.</p>
       </header>
 
       <section className="admin-hero" aria-label="خلاصه درآمد">
@@ -97,7 +97,7 @@ export function AdminStatsDesk() {
         {users.length === 0 ? (
           <article className="panel empty-bay">
             <h2>هنوز کاربری نیست</h2>
-            <p>ثبت‌نام‌های همین مرورگر اینجا دیده می‌شوند.</p>
+            <p>ثبت‌نام‌های همین مرورگر اینجا دیده می‌شن.</p>
           </article>
         ) : (
           <div className="admin-card-list" role="list">

@@ -13,8 +13,8 @@ export function SupportDesk() {
     <div className="support-stage">
       <header className="desk-intro">
         <p className="kicker">پشتیبانی</p>
-        <h1>چطور کمک می‌خواهی؟</h1>
-        <p className="lede desk-lede">یکی را انتخاب کن؛ مسیرت از همین‌جا شروع می‌شود.</p>
+        <h1>چطور کمک می‌خوای؟</h1>
+        <p className="lede desk-lede">یکی رو بزن؛ از همین‌جا شروع می‌شه.</p>
       </header>
 
       <div className="support-pick" role="list">
@@ -24,11 +24,11 @@ export function SupportDesk() {
             <Spark size={24} />
           </span>
           <span className="support-choice-copy">
-            <strong>هوش مصنوعی</strong>
-            <small>سؤال فوری از دستیار؛ جواب ساده در چند ثانیه</small>
+            <strong>دستیار هوشمند</strong>
+            <small>سؤال فوری؛ جواب ساده تو چند ثانیه</small>
           </span>
           <span className="support-choice-cta">
-            شروع گفتگو
+            شروع چت
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M12.25 8H4.25M7.1 4.7 3.8 8l3.3 3.3" />
             </svg>
@@ -41,11 +41,11 @@ export function SupportDesk() {
             <Wrench size={24} />
           </span>
           <span className="support-choice-copy">
-            <strong>پشتیبانی انسانی</strong>
-            <small>یک نفر از کارگاه می‌خواند و جواب می‌دهد</small>
+            <strong>آدم واقعی</strong>
+            <small>یکی از کارگاه می‌خونه و جواب می‌ده</small>
           </span>
           <span className="support-choice-cta">
-            ارسال پیام
+            پیام بفرست
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M12.25 8H4.25M7.1 4.7 3.8 8l3.3 3.3" />
             </svg>
