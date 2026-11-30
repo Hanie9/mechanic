@@ -215,7 +215,7 @@ export function SiteFooter() {
       <div className="wrap footer-grid">
         <div className="footer-brand">
           <Brand />
-          <p>نشانه را از یار بپرس؛ کار جدی را به میز انسان بسپار. گاراژه، همراه روشنِ خودروی توست.</p>
+          <p>نشانه را از دستیار بپرس؛ کار جدی را به میز انسان بسپار. گاراژه، همراه روشنِ خودروی توست.</p>
         </div>
         <div className="footer-cols">
           <div>
@@ -243,7 +243,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="wrap legal">
-        پاسخ‌های یار جای تشخیص مکانیک را نمی‌گیرند. {site.name} نسخه نمایشی رابط است.
+        پاسخ‌های دستیار جای تشخیص مکانیک را نمی‌گیرند. {site.name} نسخه نمایشی رابط است.
       </div>
     </footer>
   );

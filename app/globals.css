@@ -4802,6 +4802,16 @@ html[data-theme="light"] .cta-band {
     0 14px 32px rgba(18, 32, 56, 0.1);
 }
 
+html[data-theme="light"] .section-lede {
+  color: #5b6575;
+}
+
+html[data-theme="light"] .sample-questions li {
+  color: #12151c;
+  border-inline-start-color: rgba(154, 111, 0, 0.55);
+  background: linear-gradient(90deg, rgba(245, 180, 0, 0.12), transparent 70%);
+}
+
 html[data-theme="light"] .auth-card {
   background:
     radial-gradient(90% 60% at 100% 0%, rgba(245, 180, 0, 0.12), transparent 55%),
@@ -5203,6 +5213,34 @@ html[data-theme="light"] .brand-hero span {
   font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
   line-height: 1;
+}
+
+.section-lede {
+  margin: 0.55rem 0 0;
+  max-width: 34rem;
+  color: var(--muted-dark);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.sample-questions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.sample-questions li {
+  position: relative;
+  margin: 0;
+  padding: 0.95rem 1rem 0.95rem 1.05rem;
+  border-inline-start: 2px solid rgba(245, 180, 0, 0.55);
+  color: var(--paper);
+  font-size: 1.02rem;
+  font-weight: 650;
+  line-height: 1.7;
+  background: linear-gradient(90deg, rgba(245, 180, 0, 0.08), transparent 70%);
 }
 
 .flow-grid {

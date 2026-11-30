@@ -25,7 +25,7 @@ export function SupportDesk() {
           </span>
           <span className="support-choice-copy">
             <strong>هوش مصنوعی</strong>
-            <small>سؤال فوری از یار؛ جواب ساده در چند ثانیه</small>
+            <small>سؤال فوری از دستیار؛ جواب ساده در چند ثانیه</small>
           </span>
           <span className="support-choice-cta">
             شروع گفتگو

@@ -1,49 +1,19 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Marketing, Reveal } from "@/components/chrome";
-import { Check, Spark, Wrench } from "@/components/icons";
+import { Check } from "@/components/icons";
 import { faNum } from "@/lib/format";
 import { PRICE, site } from "@/lib/site";
-import { useGarage } from "@/lib/store";
 
-const trust = [
-  { n: "۱", t: "یک پرسش رایگان هر روز" },
-  { n: "۲", t: "پاسخ در حدود ده ثانیه" },
-  { n: "۳", t: "اگر جدی بود، میز انسان" },
-];
-
-const flow = [
-  {
-    no: "۱",
-    title: "نشانه را بگو",
-    text: "چراغ، صدا، لرزش یا بو — همان چیزی که ماشین الان نشان می‌دهد.",
-  },
-  {
-    no: "۲",
-    title: "یار حدس اولیه می‌دهد",
-    text: "جواب روشن و قابل‌اجرا؛ بدون اصطلاح توخالی و بدون ترس اضافه.",
-  },
-  {
-    no: "۳",
-    title: "اگر لازم شد، آچار",
-    text: "برگه کار برای پشتیبانی انسان باز می‌شود تا کار به تعمیرگاه برسد.",
-  },
-];
-
-const symptoms = [
-  { title: "چراغ روغن", hint: "ایست، سطح، نشتی" },
-  { title: "سوت ترمز", hint: "لنت و دیسک" },
-  { title: "استارت ضعیف", hint: "باتری و دینام" },
-  { title: "لرزش سرد", hint: "احتراق و شمع" },
-  { title: "آمپر بالا", hint: "رادیاتور و فن" },
-  { title: "صدای تسمه", hint: "هرزگرد و سفتی" },
+const samples = [
+  "چراغ روغن روشن شده؛ می‌تونم برونم یا باید وایسم؟",
+  "وقتی ترمز می‌گیرم سوت می‌کشه؛ خطرناکه؟",
+  "صبح‌ها ماشین سرد می‌لرزه؛ از چی می‌تونه باشه؟",
+  "آمپر آب بالا می‌ره؛ فن کار می‌کنه؟",
 ];
 
 export function Landing() {
-  const { user } = useGarage();
-  const enterHref = user ? "/garage" : "/auth";
   const [gauge, setGauge] = useState<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -85,123 +55,29 @@ export function Landing() {
             قبل از کنار جاده
           </h1>
           <p className="lede">
-            یک پیام به یار بده. اگر کار از حرف گذشت، مکانیک انسان همان پرونده را ادامه می‌دهد.
+            یک پیام به دستیار بده. اگر کار از حرف گذشت، مکانیک انسان همان پرونده را ادامه می‌دهد.
           </p>
         </div>
       </section>
 
-      <section className="section landing-trust" aria-label="اعتماد">
-        <div className="wrap">
-          <div className="trust-strip" role="list">
-            {trust.map((item) => (
-              <div className="trust-item" key={item.n} role="listitem">
-                <b>{item.n}</b>
-                <span>{item.t}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section landing-section" id="how">
+      <section className="section landing-section" id="samples">
         <div className="wrap">
           <Reveal>
             <div className="section-head">
               <div>
-                <p className="kicker">مسیر ساده</p>
-                <h2>از نشانه تا اقدام، سه قدم</h2>
+                <p className="kicker">نمونه سؤال</p>
+                <h2>همین‌ها را می‌پرسند</h2>
+                <p className="section-lede">نشانه را بگو؛ جواب ساده می‌گیری. اگر جدی بود، پشتیبانی انسان ادامه می‌دهد.</p>
               </div>
             </div>
           </Reveal>
-          <div className="flow-grid">
-            {flow.map((step, i) => (
-              <Reveal key={step.no} delay={i * 70}>
-                <article className="flow-step">
-                  <span className="step-no">{step.no}</span>
-                  <div>
-                    <strong>{step.title}</strong>
-                    <p>{step.text}</p>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section landing-section flat-bg-section" id="symptoms">
-        <div className="wrap">
           <Reveal>
-            <div className="section-head">
-              <div>
-                <p className="kicker">چیزهایی که می‌پرسی</p>
-                <h2>همین نشانه‌ها را هر روز می‌شنویم</h2>
-              </div>
-            </div>
+            <ul className="sample-questions">
+              {samples.map((question) => (
+                <li key={question}>{question}</li>
+              ))}
+            </ul>
           </Reveal>
-          <div className="symptom-grid">
-            {symptoms.map((item, i) => (
-              <Reveal key={item.title} delay={i * 40}>
-                <article className="symptom">
-                  <b>{item.title}</b>
-                  <span>{item.hint}</span>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section landing-section" id="paths">
-        <div className="wrap">
-          <Reveal>
-            <div className="section-head">
-              <div>
-                <p className="kicker">دو میز</p>
-                <h2>
-                  یار برای سؤال فوری، <span className="grad">انسان برای آچار</span>
-                </h2>
-              </div>
-            </div>
-          </Reveal>
-          <div className="desk-shop">
-            <Reveal>
-              <article className="shop-card">
-                <div className="shop-card-top">
-                  <span className="door-ico" aria-hidden="true">
-                    <Spark />
-                  </span>
-                  <span className="pill">یار · هوشمند</span>
-                </div>
-                <h3>سؤال همان لحظه</h3>
-                <p>
-                  چراغ روغن، سوت ترمز، لرزش سرد — یار حدود ده ثانیه فکر می‌کند و یک حدس اولیه روشن می‌دهد.
-                </p>
-                <div className="shop-card-actions">
-                  <Link className="btn btn-brass" href={enterHref}>
-                    حرف زدن با یار
-                  </Link>
-                </div>
-              </article>
-            </Reveal>
-            <Reveal delay={80}>
-              <article className="shop-card">
-                <div className="shop-card-top">
-                  <span className="door-ico" aria-hidden="true">
-                    <Wrench />
-                  </span>
-                  <span className="pill">میز انسان</span>
-                </div>
-                <h3>برگه کار تعمیرگاه</h3>
-                <p>وقتی نیاز به بازدید، قطعه یا آچار داری، شرح را مثل برگه کارگاه بنویس تا پشتیبانی انسان ادامه دهد.</p>
-                <div className="shop-card-actions">
-                  <Link className="btn btn-ghost" href={enterHref}>
-                    نوشتن برگه
-                  </Link>
-                </div>
-              </article>
-            </Reveal>
-          </div>
         </div>
       </section>
 
@@ -227,7 +103,7 @@ export function Landing() {
                     <Check /> یک خودرو
                   </li>
                   <li>
-                    <Check /> یک پرسش از یار در روز
+                    <Check /> یک پرسش هوشمند در روز
                   </li>
                   <li>
                     <Check /> میز پشتیبانی انسان
@@ -247,7 +123,7 @@ export function Landing() {
                     <Check /> تا {faNum(8)} خودرو
                   </li>
                   <li>
-                    <Check /> ده پرسش روزانه از یار
+                    <Check /> ده پرسش هوشمند روزانه
                   </li>
                   <li>
                     <Check /> یادآور روغن، بیمه و معاینه

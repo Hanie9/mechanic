@@ -17,8 +17,16 @@ export const metadata: Metadata = {
     template: "%s | گاراژه",
   },
   description:
-    "نشانه ماشینت را بفهم، قبل از اینکه جدی شود. پرسش رایگان روزانه از یار هوشمند، یا طرح ماهانه با یادآور سرویس و پشتیبانی انسان.",
-  icons: { icon: "/mark.svg" },
+    "نشانه ماشینت را بفهم، قبل از اینکه جدی شود. پرسش رایگان روزانه از دستیار هوشمند، یا طرح ماهانه با یادآور سرویس و پشتیبانی انسان.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico?v=wheel2", sizes: "any" },
+      { url: "/favicon-32.png?v=wheel2", type: "image/png", sizes: "32x32" },
+      { url: "/mark.svg?v=wheel2", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.ico?v=wheel2",
+    apple: [{ url: "/apple-touch-icon.png?v=wheel2", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export const viewport: Viewport = {

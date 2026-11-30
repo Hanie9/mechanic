@@ -205,7 +205,7 @@ export function AuthFlow() {
         <ul className="intake-points" aria-hidden="true">
           <li>بدون فرم طولانی</li>
           <li>یک پرسش رایگان هر روز</li>
-          <li>یار برای سؤال فوری</li>
+          <li>دستیار برای سؤال فوری</li>
         </ul>
       </div>
 

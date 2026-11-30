@@ -17,7 +17,7 @@ const flow = [
   },
   {
     no: "۲",
-    title: "یار حدس اولیه می‌دهد",
+    title: "دستیار حدس اولیه می‌دهد",
     text: "جواب روشن و قابل‌اجرا؛ بدون اصطلاح توخالی و بدون ترس اضافه.",
   },
   {
@@ -92,7 +92,7 @@ export default function HowPage() {
                 </span>
                 <span className="pill">سؤال سریع</span>
               </div>
-              <h3>پرسش از یار</h3>
+              <h3>پرسش از دستیار</h3>
               <p>پاسخ فوری برای وقتی که می‌خواهی بدانی ادامه رانندگی امن است یا نه.</p>
             </article>
             <article className="shop-card">

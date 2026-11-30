@@ -79,7 +79,7 @@ export function AdminStatsDesk() {
         <article className="admin-kpi-card">
           <span className="admin-kpi-label">امروز</span>
           <strong>{faNum(aiToday)}</strong>
-          <small>سؤال از یار</small>
+          <small>سؤال هوشمند</small>
         </article>
         <article className="admin-kpi-card">
           <span className="admin-kpi-label">ماهانه</span>

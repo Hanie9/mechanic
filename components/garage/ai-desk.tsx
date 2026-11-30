@@ -373,7 +373,7 @@ export function AiDesk() {
               placeholder="نشانه ماشینت را بنویس…"
               value={text}
               disabled={thinking}
-              aria-label="پیام برای یار"
+              aria-label="پیام برای دستیار"
               onChange={(event) => setText(event.target.value)}
               onFocus={() => document.documentElement.classList.add("kb-open")}
               onBlur={() => {

@@ -3,8 +3,16 @@ type IconProps = { size?: number; className?: string };
 export function Mark({ size = 36 }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <path d="M10 30.5V18.8L24 10l14 8.8v11.7L24 39.3 10 30.5Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-      <path d="M24 18.2v14.6M17.2 22.1 24 26l6.8-3.9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="24" cy="24" r="16.5" stroke="currentColor" strokeWidth="3.1" />
+      <circle cx="24" cy="24" r="12.2" stroke="currentColor" strokeWidth="1.3" opacity="0.75" />
+      <path
+        d="M24 11.8V19.2M24 28.8V36.2M11.8 24H19.2M28.8 24H36.2M15.4 15.4l5.2 5.2M27.4 27.4l5.2 5.2M32.6 15.4l-5.2 5.2M20.6 27.4l-5.2 5.2"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+      <circle cx="24" cy="24" r="5.1" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="24" cy="24" r="2.4" fill="currentColor" />
     </svg>
   );
 }
