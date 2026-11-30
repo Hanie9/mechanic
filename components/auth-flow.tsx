@@ -2,20 +2,73 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { CarArt } from "@/components/car-art";
-import { Brand } from "@/components/chrome";
+import { Brand, SiteDock } from "@/components/chrome";
 import { ThemeToggle } from "@/components/theme-controls";
 import { formatPhone, toEnDigits } from "@/lib/format";
 import { site } from "@/lib/site";
 import { activeCars, useGarage } from "@/lib/store";
 
-const models = ["پژو ۲۰۶", "پراید", "تیبا", "دنا", "تارا", "شاهین", "کوییک", "سمند", "ال ۹۰", "هایما"];
-
 const stepLabels = ["موبایل", "کد", "پرونده"] as const;
 const stepMarks = ["۱", "۲", "۳"] as const;
 
+function fieldFocused() {
+  const node = document.activeElement;
+  if (!(node instanceof HTMLElement)) return false;
+  if (node.tagName === "TEXTAREA" || node.tagName === "INPUT") return true;
+  return node.isContentEditable;
+}
+
 function Intake({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    const root = document.documentElement;
+    let blurTimer = 0;
+    let baseline = Math.max(window.innerHeight, window.visualViewport?.height ?? 0);
+
+    const syncKeyboard = () => {
+      const viewport = window.visualViewport;
+      const focused = fieldFocused();
+      const vvHeight = viewport?.height ?? window.innerHeight;
+      const covered = Math.max(0, baseline - vvHeight - (viewport?.offsetTop ?? 0));
+      const shrunk = window.innerHeight < baseline - 80;
+      const openKeyboard = focused && (covered > 60 || shrunk || vvHeight < baseline * 0.82);
+      root.classList.toggle("kb-open", openKeyboard);
+      if (!focused) baseline = Math.max(window.innerHeight, vvHeight);
+    };
+
+    const onFocusIn = () => {
+      window.clearTimeout(blurTimer);
+      if (fieldFocused()) root.classList.add("kb-open");
+      syncKeyboard();
+    };
+
+    const onFocusOut = () => {
+      window.clearTimeout(blurTimer);
+      blurTimer = window.setTimeout(() => {
+        if (!fieldFocused()) root.classList.remove("kb-open");
+        syncKeyboard();
+      }, 160);
+    };
+
+    syncKeyboard();
+    window.visualViewport?.addEventListener("resize", syncKeyboard);
+    window.visualViewport?.addEventListener("scroll", syncKeyboard);
+    window.addEventListener("resize", syncKeyboard);
+    window.addEventListener("focusin", onFocusIn);
+    window.addEventListener("focusout", onFocusOut);
+
+    return () => {
+      window.clearTimeout(blurTimer);
+      window.visualViewport?.removeEventListener("resize", syncKeyboard);
+      window.visualViewport?.removeEventListener("scroll", syncKeyboard);
+      window.removeEventListener("resize", syncKeyboard);
+      window.removeEventListener("focusin", onFocusIn);
+      window.removeEventListener("focusout", onFocusOut);
+      root.classList.remove("kb-open");
+    };
+  }, []);
+
   return (
     <div className="intake">
       <a className="skip" href="#content">
@@ -24,18 +77,13 @@ function Intake({ children }: { children: React.ReactNode }) {
       <header className="intake-bar">
         <Brand />
         <div className="intake-bar-actions">
-          <Link className="header-cta" href="/">
-            <span>صفحه اصلی</span>
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M12.25 8H4.25M7.1 4.7 3.8 8l3.3 3.3" />
-            </svg>
-          </Link>
           <ThemeToggle />
         </div>
       </header>
       <main id="content" className="intake-stage">
         <div className="intake-grid">{children}</div>
       </main>
+      <SiteDock />
     </div>
   );
 }
@@ -47,7 +95,6 @@ export function AuthFlow() {
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
-  const [modelPreview, setModelPreview] = useState("");
   const [shake, setShake] = useState(false);
   const step = override ?? (ready && otp && !user ? "code" : "phone");
 
@@ -258,9 +305,6 @@ export function AuthFlow() {
               <h2>نام و مدل ماشین</h2>
               <p className="quiet">این شماره تازه است. در نسخه رایگان فقط یک ماشین ثبت می‌شود.</p>
             </div>
-            <div className="car-bay auth-car-preview">
-              <CarArt model={modelPreview} />
-            </div>
             <label className="field">
               <span>نام</span>
               <input name="firstName" autoComplete="given-name" required />
@@ -271,19 +315,8 @@ export function AuthFlow() {
             </label>
             <label className="field">
               <span>مدل خودرو</span>
-              <input
-                name="model"
-                list="models"
-                placeholder="مثلاً پژو ۲۰۶"
-                required
-                onChange={(event) => setModelPreview(event.target.value)}
-              />
+              <input name="model" placeholder="مثلاً پژو ۲۰۶" required autoComplete="off" />
             </label>
-            <datalist id="models">
-              {models.map((model) => (
-                <option key={model} value={model} />
-              ))}
-            </datalist>
             {error ? (
               <p className="alert" role="alert">
                 {error}

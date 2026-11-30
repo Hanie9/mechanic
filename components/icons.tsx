@@ -112,6 +112,24 @@ export function HomeIcon({ size = 18 }: IconProps) {
   );
 }
 
+export function LoginIcon({ size = 18 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M10 12h9.5M16.2 8.5 19.7 12l-3.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M14 5.5V5a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 5.5v13A2.5 2.5 0 0 0 6.5 21H12a2 2 0 0 0 2-2v-.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function LogoutIcon({ size = 18 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M14 12H4.5M7.8 8.5 4.3 12l3.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M10 5.5V5a2 2 0 0 1 2-2h5.5A2.5 2.5 0 0 1 20 5.5v13a2.5 2.5 0 0 1-2.5 2.5H12a2 2 0 0 1-2-2v-.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function ChatIcon({ size = 18 }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -128,6 +146,15 @@ export function CarIcon({ size = 18 }: IconProps) {
       <path d="M5.5 15.8v2.2M18.5 15.8v2.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
       <circle cx="8.3" cy="16" r="1.2" fill="currentColor" />
       <circle cx="15.7" cy="16" r="1.2" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function ChartIcon({ size = 18 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4.5 19.5h15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M7 16.5v-5M12 16.5V7.5M17 16.5v-8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }

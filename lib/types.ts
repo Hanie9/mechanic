@@ -14,6 +14,16 @@ export type ChatMessage = {
   carId: string;
 };
 
+/** Live human-support thread (user ↔ staff). */
+export type HumanMessage = {
+  id: string;
+  role: "user" | "staff";
+  text: string;
+  at: number;
+  topic?: string;
+};
+
+/** @deprecated legacy ticket shape — migrated in normalizeUser */
 export type HumanNote = {
   id: string;
   no: number;
@@ -45,11 +55,12 @@ export type User = {
   lastName: string;
   plan: Plan;
   planSince: number | null;
+  createdAt: number | null;
   cars: Car[];
   aiDate: string;
   aiCount: number;
   messages: ChatMessage[];
-  human: HumanNote[];
+  human: HumanMessage[];
   reminders: Reminder[];
   orderSeq: number;
   pendingAi: PendingAi | null;

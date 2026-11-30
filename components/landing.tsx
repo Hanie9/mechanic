@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Marketing, Reveal } from "@/components/chrome";
-import { Check, Drop, Spark, Wrench } from "@/components/icons";
+import { Check, Spark, Wrench } from "@/components/icons";
 import { faNum } from "@/lib/format";
 import { PRICE, site } from "@/lib/site";
 import { useGarage } from "@/lib/store";
@@ -44,7 +44,6 @@ const symptoms = [
 export function Landing() {
   const { user } = useGarage();
   const enterHref = user ? "/garage" : "/auth";
-  const enterLabel = user ? "ورود به گاراژه" : "شروع رایگان";
   const [gauge, setGauge] = useState<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -88,18 +87,10 @@ export function Landing() {
           <p className="lede">
             یک پیام به یار بده. اگر کار از حرف گذشت، مکانیک انسان همان پرونده را ادامه می‌دهد.
           </p>
-          <div className="hero-actions">
-            <Link className="btn btn-brass" href={enterHref}>
-              {enterLabel}
-            </Link>
-            <a className="btn btn-ghost" href="#how">
-              چطور کار می‌کند؟
-            </a>
-          </div>
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: "1.6rem", paddingBottom: "0.5rem" }} aria-label="اعتماد">
+      <section className="section landing-trust" aria-label="اعتماد">
         <div className="wrap">
           <div className="trust-strip" role="list">
             {trust.map((item) => (
@@ -112,7 +103,7 @@ export function Landing() {
         </div>
       </section>
 
-      <section className="section" id="how">
+      <section className="section landing-section" id="how">
         <div className="wrap">
           <Reveal>
             <div className="section-head">
@@ -138,7 +129,7 @@ export function Landing() {
         </div>
       </section>
 
-      <section className="section flat-bg-section" id="symptoms" style={{ paddingTop: 0 }}>
+      <section className="section landing-section flat-bg-section" id="symptoms">
         <div className="wrap">
           <Reveal>
             <div className="section-head">
@@ -161,7 +152,7 @@ export function Landing() {
         </div>
       </section>
 
-      <section className="section flat-bg-section" id="paths" style={{ paddingTop: 0 }}>
+      <section className="section landing-section" id="paths">
         <div className="wrap">
           <Reveal>
             <div className="section-head">
@@ -211,37 +202,10 @@ export function Landing() {
               </article>
             </Reveal>
           </div>
-
-          <Reveal delay={100}>
-            <article className="console" style={{ marginTop: "1rem" }}>
-              <div className="console-top">
-                <b>
-                  {site.assistant} · نمونه گفتگو
-                </b>
-                <span className="dots-live" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                </span>
-              </div>
-              <div className="console-body">
-                <div className="bubble user">چراغ روغن روشن شده. حرکت کنم؟</div>
-                <div className="typing" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                </div>
-                <div className="bubble bot">
-                  کنار بزن. سطح را روی زمین صاف ببین. اگر زیر خط مین است یا نشتی داری، رانندگی را ادامه نده و میز انسان را خبر کن.
-                </div>
-                <div className="note-live">نمونه نمایشی — مدل واقعی هنوز وصل نیست</div>
-              </div>
-            </article>
-          </Reveal>
         </div>
       </section>
 
-      <section className="section" id="plans" style={{ paddingTop: 0 }}>
+      <section className="section landing-section flat-bg-section" id="plans">
         <div className="wrap">
           <Reveal>
             <div className="section-head">
@@ -251,7 +215,7 @@ export function Landing() {
               </div>
             </div>
           </Reveal>
-          <div className="plan-grid" style={{ marginTop: "0.4rem" }}>
+          <div className="plan-grid">
             <Reveal>
               <article className="plan">
                 <h3>آزاد</h3>
@@ -298,69 +262,6 @@ export function Landing() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <Reveal>
-            <div className="cta-band">
-              <div>
-                <p className="kicker" style={{ margin: 0 }}>
-                  آماده؟
-                </p>
-                <h2 style={{ marginTop: "0.45rem" }}>گاراژه را با شماره موبایل باز کن</h2>
-                <p>بدون فرم طولانی. یک کد، یک پرونده خودرو، بعد حرف زدن با یار.</p>
-              </div>
-              <div className="hero-actions">
-                <Link className="btn btn-brass" href={enterHref}>
-                  {enterLabel}
-                </Link>
-                <Link className="btn btn-ghost" href="/contact">
-                  تماس با کارگاه
-                </Link>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section" id="download" style={{ paddingTop: 0 }}>
-        <div className="wrap band download-grid" style={{ alignItems: "center" }}>
-          <Reveal>
-            <div className="phone">
-              <div className="phone-screen">
-                <div className="notch" />
-                <div className="meta">
-                  <span>{site.name}</span>
-                  <span>یار آنلاین</span>
-                </div>
-                <div className="bubble user">از موتور صدای سوت می‌آید.</div>
-                <div className="bubble bot">سوت تیز معمولاً تسمه است. ببین با گاز بیشتر می‌شود یا نه؛ اگر بو هم آمد همان روز نشان مکانیک بده.</div>
-                <div className="chip" style={{ alignSelf: "flex-start" }}>
-                  <Drop size={14} /> یار در حال خواندن نشانه
-                </div>
-              </div>
-            </div>
-          </Reveal>
-          <Reveal delay={80}>
-            <p className="kicker">همراه همیشگی</p>
-            <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", maxWidth: "12ch" }}>
-              ماشینت را <span className="grad">تنها نگذار</span>
-            </h2>
-            <p className="lede">
-              اپ فروشگاهی به‌زودی می‌آید. تا آن روز، نسخه وب گاراژه از همین سایت و دکمه ورود باز می‌شود.
-            </p>
-            <div className="store-row" style={{ marginTop: "1.2rem" }}>
-              <div className="store" aria-disabled="true">
-                <small>به‌زودی</small>
-                <b>بازار</b>
-              </div>
-              <div className="store" aria-disabled="true">
-                <small>به‌زودی</small>
-                <b>مایکت</b>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
     </Marketing>
   );
 }

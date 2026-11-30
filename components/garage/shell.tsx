@@ -6,24 +6,28 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Brand, useScrollLock } from "@/components/chrome";
 import {
   Bell,
-  CarIcon,
+  ChartIcon,
   ChatIcon,
   CloseIcon,
   Gear,
-  HomeIcon,
+  LogoutIcon,
   Mark,
   MenuIcon,
   Wrench,
 } from "@/components/icons";
-import { ThemeMenu, ThemeToggle } from "@/components/theme-controls";
+import { ThemeToggle } from "@/components/theme-controls";
 import { daysUntil, dueLabel, faNum } from "@/lib/format";
 import { useGarage } from "@/lib/store";
 
 const mainLinks = [
-  { href: "/garage", label: "خانه", hint: "ماشین و سؤال بعدی", no: "۰۱" },
-  { href: "/garage/ai", label: "سؤال", hint: "بپرس، جواب بگیر", no: "۰۲" },
-  { href: "/garage/human", label: "پشتیبانی", hint: "آدم جواب می‌دهد", no: "۰۳" },
-  { href: "/garage/cars", label: "ماشین‌ها", hint: "مدل و سال", no: "۰۴" },
+  { href: "/garage", label: "مدیریت", hint: "اشتراک و ماشین", no: "۰۱" },
+  { href: "/garage/support", label: "پشتیبانی", hint: "هوش مصنوعی یا انسان", no: "۰۲" },
+  { href: "/garage/cars", label: "ماشین‌ها", hint: "مدل و سال", no: "۰۳" },
+];
+
+const adminMainLinks = [
+  { href: "/garage", label: "آمار", hint: "کاربران و درآمد", no: "۰۱" },
+  { href: "/garage/support", label: "پشتیبانی", hint: "پاسخ به کاربران", no: "۰۲" },
 ];
 
 const moreLinks = [
@@ -32,10 +36,13 @@ const moreLinks = [
 ];
 
 const dockLinks = [
-  { href: "/garage", label: "خانه", Icon: HomeIcon },
-  { href: "/garage/ai", label: "سؤال", Icon: ChatIcon },
-  { href: "/garage/human", label: "پشتیبانی", Icon: Wrench },
-  { href: "/garage/cars", label: "ماشین", Icon: CarIcon },
+  { href: "/garage", label: "مدیریت", Icon: Gear },
+  { href: "/garage/support", label: "پشتیبانی", Icon: Wrench },
+] as const;
+
+const adminDockLinks = [
+  { href: "/garage", label: "آمار", Icon: ChartIcon },
+  { href: "/garage/support", label: "پشتیبانی", Icon: ChatIcon },
 ] as const;
 
 const CLOSED_KEY = "garageh.closed";
@@ -50,7 +57,8 @@ function ClosedBay() {
   }, []);
 
   return (
-    <div className="closed-bay">
+    <div className={`closed-bay${farewell ? " is-farewell" : ""}`}>
+      <div className="closed-glow" aria-hidden="true" />
       <header className="closed-bar">
         <Brand />
         <ThemeToggle />
@@ -58,20 +66,28 @@ function ClosedBay() {
       <main className="closed-stage">
         <div className="closed-card">
           <div className="shutter" aria-hidden="true">
-            <i />
+            <span className="shutter-face">
+              <i />
+              <b />
+            </span>
           </div>
-          <p className="kicker">{farewell ? "چراغ خاموش شد" : "گاراژه"}</p>
+          <p className="closed-chip">{farewell ? "چراغ خاموش شد" : "در بسته است"}</p>
           <h1>{farewell ? "در گاراژه بسته شد" : "در گاراژه بسته است"}</h1>
-          <p className="quiet">
+          <p className="closed-lede">
             {farewell
               ? "اطلاعاتت روی همین گوشی مانده. هر وقت خواستی با همان شماره دوباره بیا داخل."
               : "با شماره موبایل وارد شو. اگر قبلاً آمده باشی، همان‌جا داخل می‌آیی."}
           </p>
           <div className="closed-actions">
-            <Link className="btn btn-brass" href="/auth">
-              {farewell ? "باز کردن دوباره" : "ورود با موبایل"}
+            <Link className="closed-cta" href="/auth">
+              <span>{farewell ? "باز کردن دوباره" : "ورود با موبایل"}</span>
+              <span className="closed-cta-go" aria-hidden="true">
+                <svg viewBox="0 0 16 16">
+                  <path d="M12.25 8H4.25M7.1 4.7 3.8 8l3.3 3.3" />
+                </svg>
+              </span>
             </Link>
-            <Link className="text-action" href="/">
+            <Link className="closed-secondary" href="/">
               برگشت به سایت
             </Link>
           </div>
@@ -86,10 +102,31 @@ function isCurrent(pathname: string, href: string) {
   return pathname.startsWith(href);
 }
 
+function isDockCurrent(pathname: string, href: string, admin: boolean) {
+  if (href === "/garage") {
+    if (admin) return pathname === "/garage";
+    return (
+      pathname === "/garage" ||
+      pathname.startsWith("/garage/cars") ||
+      pathname.startsWith("/garage/plan") ||
+      pathname.startsWith("/garage/reminders")
+    );
+  }
+  if (href === "/garage/support") {
+    if (admin) return pathname.startsWith("/garage/support");
+    return (
+      pathname.startsWith("/garage/support") ||
+      pathname.startsWith("/garage/ai") ||
+      pathname.startsWith("/garage/human")
+    );
+  }
+  return pathname.startsWith(href);
+}
+
 export function GarageShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { ready, user, logout } = useGarage();
+  const { ready, user, logout, isAdmin } = useGarage();
   const menuId = useId();
   const shellRef = useRef<HTMLDivElement | null>(null);
   const [open, setOpen] = useState(false);
@@ -113,6 +150,7 @@ export function GarageShell({ children }: { children: React.ReactNode }) {
 
     // Unlock any leftover keyboard / chat viewport locks so home & cars can scroll.
     root.classList.remove("kb-open");
+    root.classList.remove("chat-lock");
     root.style.removeProperty("--app-vvh");
     root.style.removeProperty("height");
     root.style.removeProperty("max-height");
@@ -135,28 +173,71 @@ export function GarageShell({ children }: { children: React.ReactNode }) {
       shell.scrollLeft = 0;
     }
 
+    const onChat =
+      pathname.startsWith("/garage/ai") ||
+      pathname.startsWith("/garage/human") ||
+      /^\/garage\/support\/[^/]+$/.test(pathname);
+
     const prevBehavior = root.style.scrollBehavior;
     root.style.scrollBehavior = "auto";
 
-    const resetScroll = () => {
-      window.scrollTo(0, 0);
+    const pinTop = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       root.scrollTop = 0;
       root.scrollLeft = 0;
       body.scrollTop = 0;
       body.scrollLeft = 0;
+      if (shell) {
+        shell.scrollTop = 0;
+        shell.scrollLeft = 0;
+      }
     };
 
-    resetScroll();
-    const frame = window.requestAnimationFrame(resetScroll);
-    const timer = window.setTimeout(() => {
-      resetScroll();
-      root.style.scrollBehavior = prevBehavior;
-    }, 0);
+    const lockChatViewport = () => {
+      // Prefer the small viewport so layout matches “URL bar visible”.
+      const vv = window.visualViewport?.height ?? window.innerHeight;
+      const height = Math.round(Math.min(vv, window.innerHeight));
+      root.classList.add("chat-lock");
+      root.style.setProperty("--app-vvh", `${height}px`);
+      root.style.overflow = "hidden";
+      root.style.height = "100%";
+      root.style.maxHeight = "100%";
+      body.style.overflow = "hidden";
+      body.style.position = "fixed";
+      body.style.top = "0";
+      body.style.left = "0";
+      body.style.right = "0";
+      body.style.width = "100%";
+      body.style.height = "100%";
+      body.style.maxHeight = "100%";
+      if (shell) {
+        shell.style.height = "var(--app-vvh, 100svh)";
+        shell.style.maxHeight = "var(--app-vvh, 100svh)";
+        shell.style.overflow = "hidden";
+      }
+    };
+
+    pinTop();
+    if (onChat) lockChatViewport();
+    pinTop();
+
+    const frame = window.requestAnimationFrame(() => {
+      pinTop();
+      if (onChat) lockChatViewport();
+    });
+    const timers = [0, 50, 120, 250].map((ms) =>
+      window.setTimeout(() => {
+        pinTop();
+        if (onChat) lockChatViewport();
+        if (ms === 250) root.style.scrollBehavior = prevBehavior;
+      }, ms),
+    );
 
     return () => {
       window.cancelAnimationFrame(frame);
-      window.clearTimeout(timer);
+      timers.forEach((id) => window.clearTimeout(id));
       root.style.scrollBehavior = prevBehavior;
+      root.classList.remove("chat-lock");
     };
   }, [pathname]);
 
@@ -187,16 +268,22 @@ export function GarageShell({ children }: { children: React.ReactNode }) {
       const vvHeight = viewport?.height ?? window.innerHeight;
       const covered = Math.max(0, baseline - vvHeight - (viewport?.offsetTop ?? 0));
       const shrunk = window.innerHeight < baseline - 100;
-      const onChat = window.location.pathname.startsWith("/garage/ai");
+      const path = window.location.pathname;
+      const onChat =
+        path.startsWith("/garage/ai") ||
+        path.startsWith("/garage/human") ||
+        /^\/garage\/support\/[^/]+$/.test(path);
       const openKeyboard = onChat && focused && (covered > 80 || shrunk || vvHeight < baseline * 0.78);
       root.classList.toggle("kb-open", openKeyboard);
-      if (openKeyboard) {
+      if (onChat) {
         root.style.setProperty("--app-vvh", `${Math.round(vvHeight)}px`);
-        if ((viewport?.offsetTop ?? 0) > 0 || window.scrollY > 0) window.scrollTo(0, 0);
-      } else {
+        if ((viewport?.offsetTop ?? 0) > 0 || window.scrollY > 0) {
+          window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+        }
+      } else if (!openKeyboard) {
         root.style.removeProperty("--app-vvh");
-        if (!focused) baseline = Math.max(window.innerHeight, vvHeight);
       }
+      if (!focused) baseline = Math.max(window.innerHeight, vvHeight);
     };
 
     const onFocusOut = () => {
@@ -206,7 +293,12 @@ export function GarageShell({ children }: { children: React.ReactNode }) {
     const onFocusIn = () => {
       window.clearTimeout(blurTimer);
       // Only pre-mark keyboard on the AI chat page so other forms don't lock scrolling.
-      if (fieldFocused() && window.location.pathname.startsWith("/garage/ai")) {
+      const path = window.location.pathname;
+      const onChat =
+        path.startsWith("/garage/ai") ||
+        path.startsWith("/garage/human") ||
+        /^\/garage\/support\/[^/]+$/.test(path);
+      if (fieldFocused() && onChat) {
         root.classList.add("kb-open");
       }
       syncKeyboard();
@@ -257,41 +349,50 @@ export function GarageShell({ children }: { children: React.ReactNode }) {
     return <ClosedBay />;
   }
 
-  const soon = user.plan === "paid"
+  const soon = !isAdmin && user.plan === "paid"
     ? user.reminders.filter((item) => daysUntil(item.date) <= 14)
     : [];
   const close = () => setOpen(false);
-  const isChat = pathname.startsWith("/garage/ai");
+  const isChat =
+    pathname.startsWith("/garage/ai") ||
+    pathname.startsWith("/garage/human") ||
+    /^\/garage\/support\/[^/]+$/.test(pathname);
+  const activeDock = isAdmin ? adminDockLinks : dockLinks;
+  const dockActive = isDockCurrent(pathname, "/garage/support", isAdmin) ? "support" : "manage";
+  const deskLinks = isAdmin ? adminMainLinks : [...mainLinks, ...moreLinks];
+  const drawerLinks = isAdmin ? adminMainLinks : moreLinks;
 
   return (
     <div className={isChat ? "shell shell--chat" : "shell"} ref={shellRef}>
       <header className="topbar">
         <div className="header-start">
-          <button
-            className="menu-toggle"
-            type="button"
-            aria-expanded={open}
-            aria-controls={menuId}
-            aria-label={open ? "بستن منو" : "باز کردن منو"}
-            onClick={() => {
-              setBellOpen(false);
-              setOpen((value) => !value);
-            }}
-          >
-            {open ? <CloseIcon /> : <MenuIcon />}
-          </button>
-          <Link href="/garage" className="brand" aria-label="خانه گاراژه">
-            <span style={{ color: "var(--brass)" }}>
-              <Mark size={32} />
+          {!isAdmin ? (
+            <button
+              className="menu-toggle"
+              type="button"
+              aria-expanded={open}
+              aria-controls={menuId}
+              aria-label={open ? "بستن منو" : "باز کردن منو"}
+              onClick={() => {
+                setBellOpen(false);
+                setOpen((value) => !value);
+              }}
+            >
+              {open ? <CloseIcon /> : <MenuIcon />}
+            </button>
+          ) : null}
+          <Link href="/garage" className="brand brand--garage" aria-label={isAdmin ? "پنل ادمین" : "مدیریت گاراژه"}>
+            <span className="brand-mark" aria-hidden="true">
+              <Mark size={28} />
             </span>
             <span>
               <strong>{user.firstName}</strong>
-              <small>{user.plan === "paid" ? "ماهانه" : "رایگان"}</small>
+              <small>{isAdmin ? "ادمین" : user.plan === "paid" ? "ماهانه" : "رایگان"}</small>
             </span>
           </Link>
         </div>
         <nav className="desk-nav" aria-label="منوی گاراژ">
-          {[...mainLinks, ...moreLinks].map((link) => (
+          {deskLinks.map((link) => (
             <Link
               key={link.href}
               className="desk-link"
@@ -304,52 +405,69 @@ export function GarageShell({ children }: { children: React.ReactNode }) {
           <Link className="desk-link" href="/">
             سایت
           </Link>
-          <button
-            className="desk-link desk-out"
-            type="button"
-            onClick={() => {
-              sessionStorage.setItem(CLOSED_KEY, "1");
-              logout();
-              router.replace("/garage");
-            }}
-          >
-            خروج
-          </button>
-        </nav>
-        <div className="header-actions">
-          <div className="bell-wrap">
+          {!isAdmin ? (
             <button
-              className={`icon-btn${soon.length ? " has-ping" : ""}`}
+              className="desk-link desk-out"
               type="button"
-              aria-expanded={bellOpen}
-              aria-label={soon.length ? `اعلان‌ها، ${faNum(soon.length)} مورد نزدیک` : "اعلان‌ها"}
               onClick={() => {
-                setOpen(false);
-                setBellOpen((value) => !value);
+                sessionStorage.setItem(CLOSED_KEY, "1");
+                logout();
+                router.replace("/garage");
               }}
             >
-              <Bell />
+              خروج
             </button>
-            {bellOpen ? (
-              <div className="bell-panel">
-                <strong>خبرهای نزدیک</strong>
-                {user.plan !== "paid" ? (
-                  <p className="quiet">یادآور در طرح ماهانه روشن می‌شود.</p>
-                ) : soon.length === 0 ? (
-                  <p className="quiet">برای دو هفته آینده خبری نیست.</p>
-                ) : (
-                  soon.map((item) => (
-                    <Link key={item.id} className="menu-row" href="/garage/reminders" onClick={() => setBellOpen(false)}>
-                      <span>
-                        <b>{item.title}</b>
-                        <div className="quiet">{dueLabel(item.date)}</div>
-                      </span>
-                    </Link>
-                  ))
-                )}
-              </div>
-            ) : null}
-          </div>
+          ) : null}
+        </nav>
+        <div className="header-actions">
+          {!isAdmin ? (
+            <div className="bell-wrap">
+              <button
+                className={`icon-btn${soon.length ? " has-ping" : ""}`}
+                type="button"
+                aria-expanded={bellOpen}
+                aria-label={soon.length ? `اعلان‌ها، ${faNum(soon.length)} مورد نزدیک` : "اعلان‌ها"}
+                onClick={() => {
+                  setOpen(false);
+                  setBellOpen((value) => !value);
+                }}
+              >
+                <Bell />
+              </button>
+              {bellOpen ? (
+                <div className="bell-panel">
+                  <strong>خبرهای نزدیک</strong>
+                  {user.plan !== "paid" ? (
+                    <p className="quiet">یادآور در طرح ماهانه روشن می‌شود.</p>
+                  ) : soon.length === 0 ? (
+                    <p className="quiet">برای دو هفته آینده خبری نیست.</p>
+                  ) : (
+                    soon.map((item) => (
+                      <Link key={item.id} className="menu-row" href="/garage/reminders" onClick={() => setBellOpen(false)}>
+                        <span>
+                          <b>{item.title}</b>
+                          <div className="quiet">{dueLabel(item.date)}</div>
+                        </span>
+                      </Link>
+                    ))
+                  )}
+                </div>
+              ) : null}
+            </div>
+          ) : (
+            <button
+              className="header-out"
+              type="button"
+              onClick={() => {
+                sessionStorage.setItem(CLOSED_KEY, "1");
+                logout();
+                router.replace("/garage");
+              }}
+            >
+              <LogoutIcon size={16} />
+              <span>خروج</span>
+            </button>
+          )}
           <ThemeToggle />
         </div>
       </header>
@@ -358,26 +476,28 @@ export function GarageShell({ children }: { children: React.ReactNode }) {
         <div className="garage-main">{children}</div>
       </div>
 
-      <nav className="dock-nav" aria-label="جابه‌جایی سریع">
-        {dockLinks.map(({ href, label, Icon }) => (
-          <Link
-            key={href}
-            href={href}
-            className="dock-link"
-            aria-current={isCurrent(pathname, href) ? "page" : undefined}
-            onClick={() => {
-              window.scrollTo(0, 0);
-              document.documentElement.scrollTop = 0;
-              document.body.scrollTop = 0;
-            }}
-          >
-            <Icon size={20} />
-            <span>{label}</span>
-          </Link>
-        ))}
-      </nav>
+      {!isChat ? (
+        <nav className="dock-nav" data-active={dockActive} aria-label="جابه‌جایی سریع">
+          {activeDock.map(({ href, label, Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              className="dock-link"
+              aria-current={isDockCurrent(pathname, href, isAdmin) ? "page" : undefined}
+              onClick={() => {
+                window.scrollTo(0, 0);
+                document.documentElement.scrollTop = 0;
+                document.body.scrollTop = 0;
+              }}
+            >
+              <Icon size={18} />
+              <span>{label}</span>
+            </Link>
+          ))}
+        </nav>
+      ) : null}
 
-      {open ? (
+      {!isAdmin && open ? (
         <>
           <button className="menu-scrim" type="button" aria-label="بستن منو" onClick={close} />
           <nav id={menuId} className="menu-drawer bay-drawer" aria-label="منوی گاراژ">
@@ -389,7 +509,7 @@ export function GarageShell({ children }: { children: React.ReactNode }) {
               <span className="menu-bay-tag">{user.plan === "paid" ? "ماهانه" : "رایگان"}</span>
             </div>
             <div className="menu-drawer-list">
-              {moreLinks.map((link) => (
+              {drawerLinks.map((link) => (
                 <Link
                   key={link.href}
                   className="menu-tile"
@@ -406,7 +526,9 @@ export function GarageShell({ children }: { children: React.ReactNode }) {
               ))}
             </div>
             <div className="menu-drawer-foot">
-              <p className="menu-quota">امروز {faNum(user.plan === "paid" ? 10 : 1)} سؤال می‌تونی بپرسی</p>
+              <p className="menu-quota">
+                {`امروز ${faNum(user.plan === "paid" ? 10 : 1)} سؤال می‌تونی بپرسی`}
+              </p>
               <div className="menu-foot-links">
                 <Link href="/" onClick={close}>
                   بازگشت به سایت
@@ -424,7 +546,6 @@ export function GarageShell({ children }: { children: React.ReactNode }) {
                   خروج
                 </button>
               </div>
-              <ThemeMenu />
             </div>
           </nav>
         </>

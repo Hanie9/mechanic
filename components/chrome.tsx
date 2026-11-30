@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { CloseIcon, Mark, MenuIcon } from "@/components/icons";
-import { ThemeMenu, ThemeToggle } from "@/components/theme-controls";
+import { CloseIcon, HomeIcon, LoginIcon, Mark, MenuIcon } from "@/components/icons";
+import { ThemeToggle } from "@/components/theme-controls";
 import { site } from "@/lib/site";
+import { useGarage } from "@/lib/store";
 
 const links = [
   { href: "/#how", label: "چطور کار می‌کند", hint: "از نشانه تا آچار", no: "۰۱" },
@@ -132,12 +133,6 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="header-actions">
-          <Link className="header-cta" href="/auth">
-            <span>ورود</span>
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M12.25 8H4.25M7.1 4.7 3.8 8l3.3 3.3" />
-            </svg>
-          </Link>
           <ThemeToggle />
         </div>
       </header>
@@ -174,12 +169,43 @@ export function SiteHeader() {
               <Link className="btn btn-brass menu-drawer-cta" href="/auth" onClick={close}>
                 شروع رایگان
               </Link>
-              <ThemeMenu />
             </div>
           </nav>
         </>
       ) : null}
     </>
+  );
+}
+
+export function SiteDock() {
+  const pathname = usePathname();
+  const { ready, user } = useGarage();
+  const loginHref = ready && user ? "/garage" : "/auth";
+  const loginLabel = ready && user ? "گاراژه" : "ورود";
+  const dockActive = pathname.startsWith("/auth") ? "auth" : "home";
+
+  return (
+    <nav className="dock-nav site-dock" data-active={dockActive} aria-label="جابه‌جایی سایت">
+      <Link
+        href="/"
+        className="dock-link"
+        aria-current={dockActive === "home" ? "page" : undefined}
+        onClick={() => {
+          window.scrollTo(0, 0);
+        }}
+      >
+        <HomeIcon size={18} />
+        <span>خانه</span>
+      </Link>
+      <Link
+        href={loginHref}
+        className="dock-link"
+        aria-current={dockActive === "auth" ? "page" : undefined}
+      >
+        <LoginIcon size={18} />
+        <span>{loginLabel}</span>
+      </Link>
+    </nav>
   );
 }
 
@@ -315,14 +341,15 @@ export function Marketing({ children }: { children: React.ReactNode }) {
   }, [pathname]);
 
   return (
-    <>
+    <div className="marketing-shell">
       <a className="skip" href="#content">
         پرش به محتوا
       </a>
       <SiteHeader />
       <main id="content">{children}</main>
       <SiteFooter />
-    </>
+      <SiteDock />
+    </div>
   );
 }
 

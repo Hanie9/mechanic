@@ -174,6 +174,7 @@ export function AiDesk() {
 
   return (
     <div className="chat-dock" dir="rtl">
+      <div className="chat-scroll-clip">
       <div className="chat-scroll" ref={stageRef} aria-live="polite">
         <header className="chat-top">
           <div className="chat-top-main">
@@ -330,31 +331,30 @@ export function AiDesk() {
           ) : null}
         </div>
 
-        {quotaDone ? (
-          <div className="chat-limit">
-            <h2>سؤال امروز تمام شد</h2>
-            <p>
-              {user.plan === "paid"
-                ? "فردا دوباره ده سؤال داری. تا آن موقع می‌تونی به پشتیبان پیام بدهی."
-                : "فردا یک سؤال تازه داری، یا اشتراک ماهانه بگیر تا هر روز ده سؤال داشته باشی."}
-            </p>
-            <div className="chat-limit-actions">
-              {user.plan === "free" ? (
-                <Link className="btn btn-brass" href="/garage/plan">
-                  دیدن اشتراک ماهانه
-                </Link>
-              ) : null}
-              <Link className="btn btn-ghost" href="/garage/human">
-                پیام به پشتیبان
-              </Link>
-            </div>
-          </div>
-        ) : null}
-
         <div ref={endRef} />
       </div>
+      </div>
 
-      {!quotaDone ? (
+      {quotaDone ? (
+        <div className="chat-limit" role="status">
+          <h2>سؤال امروز تمام شد</h2>
+          <p>
+            {user.plan === "paid"
+              ? "فردا دوباره ده سؤال داری. تا آن موقع می‌تونی به پشتیبان پیام بدهی."
+              : "فردا یک سؤال تازه داری، یا اشتراک ماهانه بگیر تا هر روز ده سؤال داشته باشی."}
+          </p>
+          <div className="chat-limit-actions">
+            {user.plan === "free" ? (
+              <Link className="btn btn-brass" href="/garage/plan">
+                دیدن اشتراک ماهانه
+              </Link>
+            ) : null}
+            <Link className="btn btn-ghost" href="/garage/human">
+              پیام به پشتیبان
+            </Link>
+          </div>
+        </div>
+      ) : (
         <form className="chat-composer" onSubmit={send}>
           {!empty && left > 0 ? (
             <div className="chat-quick" aria-label="پیشنهاد سریع">
@@ -397,7 +397,7 @@ export function AiDesk() {
             </button>
           </div>
         </form>
-      ) : null}
+      )}
 
       {notice ? (
         <p className="alert chat-notice" role="alert">

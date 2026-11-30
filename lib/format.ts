@@ -59,6 +59,21 @@ export function formatPhone(phone: string) {
   return faDigits(`${digits.slice(0, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`);
 }
 
+export function formatRelative(at: number) {
+  const diffMs = Date.now() - at;
+  const mins = Math.floor(diffMs / 60_000);
+  if (mins < 1) return "الان";
+  if (mins < 60) return `${faNum(mins)} دقیقه پیش`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `${faNum(hours)} ساعت پیش`;
+  const days = Math.floor(hours / 24);
+  if (days < 7) return `${faNum(days)} روز پیش`;
+  return new Intl.DateTimeFormat("fa-IR", {
+    dateStyle: "medium",
+    timeZone: "Asia/Tehran",
+  }).format(at);
+}
+
 export function cx(...parts: Array<string | false | null | undefined>) {
   return parts.filter(Boolean).join(" ");
 }

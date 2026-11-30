@@ -1,9 +1,10 @@
 "use client";
 
 import { createContext, useContext, useLayoutEffect, useMemo, useSyncExternalStore } from "react";
-import { craftAnswer, craftHumanReply } from "@/lib/replies";
-import { FREE_LIMIT, HUMAN_MS, MAX_CARS, PAID_LIMIT, THINK_MS } from "@/lib/site";
-import type { Car, DB, OtpTicket, Reminder, User } from "@/lib/types";
+import { isAdminPhone } from "@/lib/admin";
+import { craftAnswer } from "@/lib/replies";
+import { FREE_LIMIT, MAX_CARS, PAID_LIMIT, THINK_MS } from "@/lib/site";
+import type { Car, DB, HumanMessage, OtpTicket, Reminder, User } from "@/lib/types";
 import { addDaysIso, daysUntil, tehranToday } from "@/lib/format";
 
 const DB_KEY = "garageh.v1";
@@ -24,22 +25,62 @@ let snapshot: Snapshot = serverSnapshot;
 let hydrated = false;
 let askLocked = false;
 let pendingTimer: number | null = null;
-let humanTimer: number | null = null;
 let tickTimer: number | null = null;
 const listeners = new Set<() => void>();
 
-function normalizeUser(raw: Partial<User> & Pick<User, "phone">): User {
+function normalizeHuman(raw: unknown): HumanMessage[] {
+  if (!Array.isArray(raw)) return [];
+  const out: HumanMessage[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const row = item as Record<string, unknown>;
+    if (row.role === "user" || row.role === "staff") {
+      const text = String(row.text ?? "").trim();
+      if (!text) continue;
+      out.push({
+        id: String(row.id ?? crypto.randomUUID()),
+        role: row.role,
+        text,
+        at: typeof row.at === "number" ? row.at : Date.now(),
+        topic: typeof row.topic === "string" ? row.topic : undefined,
+      });
+      continue;
+    }
+    const body = typeof row.body === "string" ? row.body.trim() : "";
+    if (!body) continue;
+    const baseId = String(row.id ?? crypto.randomUUID());
+    out.push({
+      id: `${baseId}-u`,
+      role: "user",
+      text: body,
+      at: typeof row.at === "number" ? row.at : Date.now(),
+      topic: typeof row.topic === "string" ? row.topic : undefined,
+    });
+    if (row.replyAt && typeof row.replyText === "string" && row.replyText.trim()) {
+      out.push({
+        id: `${baseId}-s`,
+        role: "staff",
+        text: row.replyText.trim(),
+        at: typeof row.replyAt === "number" ? row.replyAt : Date.now(),
+      });
+    }
+  }
+  return out.sort((a, b) => a.at - b.at);
+}
+
+function normalizeUser(raw: Partial<User> & Pick<User, "phone"> & { human?: unknown }): User {
   return {
     phone: raw.phone,
     firstName: raw.firstName ?? "",
     lastName: raw.lastName ?? "",
     plan: raw.plan === "paid" ? "paid" : "free",
     planSince: raw.planSince ?? null,
+    createdAt: typeof raw.createdAt === "number" ? raw.createdAt : null,
     cars: Array.isArray(raw.cars) ? raw.cars : [],
     aiDate: raw.aiDate ?? "",
     aiCount: typeof raw.aiCount === "number" ? raw.aiCount : 0,
     messages: Array.isArray(raw.messages) ? raw.messages : [],
-    human: Array.isArray(raw.human) ? raw.human : [],
+    human: normalizeHuman(raw.human),
     reminders: Array.isArray(raw.reminders) ? raw.reminders : [],
     orderSeq: typeof raw.orderSeq === "number" ? raw.orderSeq : 1000,
     pendingAi: raw.pendingAi ?? null,
@@ -95,6 +136,12 @@ export function activeCars(user: User) {
   return user.plan === "paid" ? user.cars : user.cars.slice(0, 1);
 }
 
+export function humanNeedsReply(user: User) {
+  if (!user.human.length) return false;
+  const last = user.human[user.human.length - 1];
+  return last.role === "user";
+}
+
 function currentUser() {
   const phone = snapshot.db.session;
   return phone ? (snapshot.db.users[phone] ?? null) : null;
@@ -119,9 +166,7 @@ function notifyIfNeeded() {
 function armTimers() {
   if (typeof window === "undefined") return;
   if (pendingTimer) window.clearTimeout(pendingTimer);
-  if (humanTimer) window.clearTimeout(humanTimer);
   pendingTimer = null;
-  humanTimer = null;
 
   const phone = snapshot.db.session;
   const user = phone ? snapshot.db.users[phone] : null;
@@ -150,33 +195,6 @@ function armTimers() {
           ],
         };
         return { ...prev, db: { ...prev.db, users: { ...prev.db.users, [phone]: next } } };
-      });
-    }, wait);
-  }
-
-  const waiting = user?.human.find((note) => !note.replyAt);
-  if (waiting && phone) {
-    const noteId = waiting.id;
-    const wait = Math.max(0, waiting.replyReadyAt - Date.now());
-    humanTimer = window.setTimeout(() => {
-      update((prev) => {
-        const current = prev.db.users[phone];
-        if (!current) return prev;
-        return {
-          ...prev,
-          db: {
-            ...prev.db,
-            users: {
-              ...prev.db.users,
-              [phone]: {
-                ...current,
-                human: current.human.map((note) =>
-                  note.id === noteId && !note.replyAt ? { ...note, replyAt: Date.now() } : note,
-                ),
-              },
-            },
-          },
-        };
       });
     }, wait);
   }
@@ -238,12 +256,16 @@ type GarageContextValue = {
   aiUsed: number;
   aiLimit: number;
   thinking: boolean;
+  isAdmin: boolean;
+  directory: User[];
   requestOtp: (phone: string) => OtpTicket;
   verifyOtp: (code: string) => "invalid" | "login" | "register";
   completeProfile: (input: ProfileInput) => boolean;
   logout: () => void;
   ask: (text: string, carId: string) => AskResult;
   sendHuman: (topic: string, body: string) => boolean;
+  sendStaff: (targetPhone: string, text: string) => boolean;
+  getMember: (phone: string) => User | null;
   addCar: (model: string, year: string) => "ok" | "plan" | "max" | "empty";
   updateCar: (id: string, model: string, year: string) => void;
   removeCar: (id: string) => void;
@@ -259,6 +281,10 @@ const GarageContext = createContext<GarageContextValue | null>(null);
 function buildApi(snap: Snapshot): GarageContextValue {
   const phone = snap.db.session;
   const user = phone ? (snap.db.users[phone] ?? null) : null;
+  const admin = Boolean(user && isAdminPhone(user.phone));
+  const directory = Object.values(snap.db.users)
+    .filter((entry) => !isAdminPhone(entry.phone))
+    .sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0));
 
   const patch = (recipe: (current: User) => User) => {
     const session = snapshot.db.session;
@@ -281,6 +307,8 @@ function buildApi(snap: Snapshot): GarageContextValue {
     aiUsed: user ? usedToday(user) : 0,
     aiLimit: user ? limitOf(user) : FREE_LIMIT,
     thinking: Boolean(user?.pendingAi),
+    isAdmin: admin,
+    directory,
     requestOtp: (nextPhone) => {
       const ticket = {
         phone: nextPhone,
@@ -315,6 +343,7 @@ function buildApi(snap: Snapshot): GarageContextValue {
         lastName: lastName.trim(),
         plan: "free",
         planSince: null,
+        createdAt: Date.now(),
         cars: [car],
         aiDate: tehranToday(),
         aiCount: 0,
@@ -372,27 +401,50 @@ function buildApi(snap: Snapshot): GarageContextValue {
     sendHuman: (topic, body) => {
       const session = snapshot.db.session;
       const current = session ? snapshot.db.users[session] : null;
-      if (!session || !current || body.trim().length < 8) return false;
-      const model = activeCars(current)[0]?.model ?? "خودرو";
+      if (!session || !current || isAdminPhone(current.phone) || body.trim().length < 4) return false;
+      const message: HumanMessage = {
+        id: uid(),
+        role: "user",
+        text: body.trim(),
+        at: Date.now(),
+        topic: topic.trim() || undefined,
+      };
       patch((currentUser) => ({
         ...currentUser,
-        orderSeq: currentUser.orderSeq + 1,
-        human: [
-          {
-            id: uid(),
-            no: currentUser.orderSeq + 1,
-            topic,
-            body: body.trim(),
-            at: Date.now(),
-            replyText: craftHumanReply(topic, model),
-            replyReadyAt: Date.now() + HUMAN_MS,
-            replyAt: null,
-          },
-          ...currentUser.human,
-        ],
+        human: [...currentUser.human, message],
       }));
       return true;
     },
+    sendStaff: (targetPhone, text) => {
+      const session = snapshot.db.session;
+      const adminUser = session ? snapshot.db.users[session] : null;
+      const prompt = text.trim();
+      if (!session || !adminUser || !isAdminPhone(adminUser.phone) || prompt.length < 1) return false;
+      const target = snapshot.db.users[targetPhone];
+      if (!target || isAdminPhone(target.phone)) return false;
+      update((prev) => {
+        const member = prev.db.users[targetPhone];
+        if (!member) return prev;
+        return {
+          ...prev,
+          db: {
+            ...prev.db,
+            users: {
+              ...prev.db.users,
+              [targetPhone]: {
+                ...member,
+                human: [
+                  ...member.human,
+                  { id: uid(), role: "staff", text: prompt, at: Date.now() },
+                ],
+              },
+            },
+          },
+        };
+      });
+      return true;
+    },
+    getMember: (targetPhone) => snapshot.db.users[targetPhone] ?? null,
     addCar: (model, year) => {
       const current = currentUser();
       if (!current || model.trim().length < 2) return "empty";
